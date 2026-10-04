@@ -1728,6 +1728,7 @@
 
     <string name="cache_offline_store">Store</string>
     <string name="cache_offline_stored_ago">Stored %s</string>
+    <string name="cache_offline_stored_ago_short">Stored ~%s ago</string>
     <plurals name="popup_list_count">
         <item quantity="one">%d list</item>
         <item quantity="other">%d lists</item>
