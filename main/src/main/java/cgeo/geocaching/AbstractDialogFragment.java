@@ -227,7 +227,14 @@ public abstract class AbstractDialogFragment extends Fragment implements CacheMe
     private void setAsTarget() {
         final TargetUpdateReceiver activity = (TargetUpdateReceiver) requireActivity();
         activity.onReceiveTargetUpdate(getTargetInfo());
-        ((AbstractNavigationBarMapActivity) requireActivity()).sheetRemoveFragment();
+        if (closeAfterSetAsTarget()) {
+            ((AbstractNavigationBarMapActivity) requireActivity()).sheetRemoveFragment();
+        }
+    }
+
+    /** whether the sheet closes after "set as target" */
+    protected boolean closeAfterSetAsTarget() {
+        return true;
     }
 
     public static void onCreatePopupOptionsMenu(final Toolbar toolbar, final INavigationSource navigationSource, final Geocache geocache) {
