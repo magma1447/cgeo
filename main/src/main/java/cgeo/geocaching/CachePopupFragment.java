@@ -289,6 +289,12 @@ public class CachePopupFragment extends AbstractDialogFragmentWithProximityNotif
     }
 
     @Override
+    protected boolean closeAfterSetAsTarget() {
+        // stay open: setting the target is often followed by choosing a navigation app
+        return false;
+    }
+
+    @Override
     @Nullable
     protected TextView getOwnDistanceView() {
         return binding == null ? null : binding.popupDistance;
