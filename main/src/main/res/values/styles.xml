@@ -256,6 +256,7 @@
     <!-- bottom navigation / navigation rail: brand orange pill behind the selected item -->
     <style name="navigationBarActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/md_primary_container</item>
+        <item name="android:height">28dp</item>
     </style>
 
     <style name="SqlButton" parent="@style/Widget.MaterialComponents.Button.TextButton.Icon">
