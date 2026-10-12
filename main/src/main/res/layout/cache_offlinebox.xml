@@ -7,11 +7,6 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <View
-        style="@style/separator_horizontal"
-        android:layout_marginTop="9dp"
-        android:layout_marginBottom="9dp" />
-
     <LinearLayout
         android:id="@+id/cache_offlinebox_content"
         android:layout_width="match_parent"
