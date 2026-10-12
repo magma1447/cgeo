@@ -216,6 +216,12 @@ public class WaypointPopupFragment extends AbstractDialogFragmentWithProximityNo
     }
 
     @Override
+    protected boolean closeAfterSetAsTarget() {
+        // stay open, as the cache popup does: setting the target is often followed by choosing a navigation app
+        return false;
+    }
+
+    @Override
     @Nullable
     protected CompassMiniView getOwnCompassView() {
         return binding == null ? null : binding.popupCompass;
