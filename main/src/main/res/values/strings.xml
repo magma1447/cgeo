@@ -1728,6 +1728,10 @@
 
     <string name="cache_offline_store">Store</string>
     <string name="cache_offline_stored_ago">Stored %s</string>
+    <plurals name="popup_list_count">
+        <item quantity="one">%d list</item>
+        <item quantity="other">%d lists</item>
+    </plurals>
     <string name="cache_offline_not_ready">Not available offline</string>
     <string name="cache_offline_time_mins_few">a few minutes ago</string>
     <plurals name="cache_offline_about_time_mins">
@@ -2319,6 +2323,10 @@
     <string name="home_storage_lists">Lists</string>
     <string name="home_storage_offline_logs">Unsent logs</string>
     <string name="home_storage_database">Database size: %s</string>
+    <plurals name="home_storage_offline_logs_count">
+        <item quantity="one">%d unsent log</item>
+        <item quantity="other">%d unsent logs</item>
+    </plurals>
     <string name="search_bar_hint_settings">Search settings</string>
     <string name="search_index_updated">Search database updated</string>
     <string name="search_coordinates">Coordinates</string>
