@@ -35,9 +35,11 @@ import android.text.Editable;
 import android.text.InputFilter;
 import android.text.Selection;
 import android.text.Spannable;
+import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.method.ArrowKeyMovementMethod;
+import android.text.style.TextAppearanceSpan;
 import android.text.style.URLSpan;
 import android.text.util.Linkify;
 import android.util.AttributeSet;
@@ -1033,4 +1035,16 @@ public class ViewUtils {
         view.setTypeface(monospace ? Typeface.MONOSPACE : Typeface.DEFAULT);
         view.setTextSize(TypedValue.COMPLEX_UNIT_PX, view.getResources().getDimension(monospace ? monospaceTextSize : textSize));
     }
+
+    /**
+     * A context menu header styled as a Material 3 dialog title. The platform shows it in the menu's item style,
+     * so without this it hardly stands out from the items below it.
+     */
+    @NonNull
+    public static CharSequence contextMenuHeader(@NonNull final Context context, @NonNull final CharSequence title) {
+        final SpannableString header = new SpannableString(title);
+        header.setSpan(new TextAppearanceSpan(context, R.style.contextMenuHeaderText), 0, header.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return header;
+    }
+
 }
