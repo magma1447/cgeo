@@ -126,6 +126,16 @@
     <string translatable="false" name="pref_connectorBetterCacherActive">connectorBetterCacherActive</string>
     <string translatable="false" name="pref_fakekey_bettercacher_website">fakekey_bettercacher_website</string>
     <string translatable="false" name="pref_fakekey_bettercacher_settings">fakekey_bettercacher_settings</string>
+    <!-- Project-GC (fork-only, see branch feat/pgc-api) -->
+    <string translatable="false" name="preference_screen_pgc">preference_screen_pgc</string>
+    <string translatable="false" name="pref_connectorPgcActive">connectorPgcActive</string>
+    <string translatable="false" name="pref_pgc_token">pgcToken</string>
+    <string translatable="false" name="pref_pgc_plus">pgcPlus</string>
+    <string translatable="false" name="pref_gc_user_id">gcUserId</string>
+    <string translatable="false" name="pref_fakekey_pgc_settings">fakekey_pgc_settings</string>
+    <string translatable="false" name="pref_fakekey_pgc_userid">fakekey_pgc_userid</string>
+    <string translatable="false" name="pref_fakekey_pgc_test">fakekey_pgc_test</string>
+    <string translatable="false" name="pref_fakekey_pgc_website">fakekey_pgc_website</string>
 
     <!-- settings for geokrety.org screen -->
     <string translatable="false" name="preference_screen_geokrety">preference_screen_geokrety</string>

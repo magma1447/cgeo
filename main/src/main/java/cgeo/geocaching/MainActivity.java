@@ -20,6 +20,7 @@ import cgeo.geocaching.network.ForkUpdateChecker;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.permission.PermissionAction;
 import cgeo.geocaching.permission.PermissionContext;
+import cgeo.geocaching.projectgc.ProjectGcApi;
 import cgeo.geocaching.search.BaseSuggestionsAdapter;
 import cgeo.geocaching.search.GeocacheSuggestionsAdapter;
 import cgeo.geocaching.search.SearchUtils;
@@ -334,6 +335,8 @@ public class MainActivity extends AbstractNavigationBarActivity {
 
             configureMessageCenterPolling();
             configureForkUpdateNotice();
+            // fork-only, see branch feat/pgc-api: is the Project-GC Plus membership still valid?
+            ProjectGcApi.refreshMembershipInBackground();
         }
 
         if (Log.isEnabled(Log.LogLevel.DEBUG)) {

@@ -25,6 +25,14 @@
             app:title="@string/settings_title_lc"
             app:iconSpaceReserved="false" />
 
+        <!-- Project-GC (fork-only, see branch feat/pgc-api). Keep it directly after the geocaching.com services
+             above: if upstream adds another geocaching.com service, it goes before this entry. -->
+        <Preference
+            android:key="@string/pref_fakekey_pgc_settings"
+            app:fragment="cgeo.geocaching.settings.fragments.PreferenceServiceProjectGcFragment"
+            app:title="@string/settings_title_pgc"
+            app:iconSpaceReserved="false" />
+
         <!-- Opencaching.de -->
         <Preference
             android:key="@string/pref_fakekey_ocde_authorization"

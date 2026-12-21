@@ -436,6 +436,21 @@ public class GCLogin extends AbstractLogin {
         }
     }
 
+    /**
+     * Fork-only, see branch feat/pgc-api: the numeric user ID of the logged in geocaching.com user, from the
+     * server parameters (which also store it in the settings), or 0 if not logged in.
+     */
+    @WorkerThread
+    public long fetchUserId() {
+        try {
+            final ServerParameters params = getServerParameters();
+            return params == null || params.userInfo == null ? 0 : GCUtils.userCodeToUserId(params.userInfo.referenceCode);
+        } catch (final RuntimeException e) {
+            Log.w("GCLogin.fetchUserId: no server parameters", e);
+            return 0;
+        }
+    }
+
     @WorkerThread
     public ServerParameters getServerParameters() {
         if (serverParameters != null) {
@@ -453,6 +468,9 @@ public class GCLogin extends AbstractLogin {
                 Log.d("Setting GCCustomDate to " + serverParameters.userInfo.dateFormat);
                 Settings.setGcCustomDate(serverParameters.userInfo.dateFormat);
             }
+
+            // fork-only, see branch feat/pgc-api: Project-GC identifies the user by the numeric geocaching.com user ID
+            Settings.setGCUserId(GCUtils.userCodeToUserId(serverParameters.userInfo.referenceCode));
 
             final GCMemberState memberState = GCMemberState.fromString(serverParameters.userInfo.userType);
             Log.d("Setting member status to " + memberState);
