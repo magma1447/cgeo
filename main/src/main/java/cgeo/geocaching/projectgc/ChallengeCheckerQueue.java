@@ -75,6 +75,13 @@ public final class ChallengeCheckerQueue {
     }
 
 
+    /** fork-only, see branch feat/pgc-challenge-checker-run: a cache whose checker runs leaves the queue */
+    static void remove(@NonNull final String geocode) {
+        synchronized (QUEUE) {
+            QUEUE.remove(geocode);
+        }
+    }
+
     private static void work() {
         while (true) {
             final String geocode;

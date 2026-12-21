@@ -91,6 +91,21 @@ public class ChallengeCheckerStatusTest {
     }
 
     @Test
+    public void runPath() {
+        // fork-only, see branch feat/pgc-challenge-checker-run
+        assertThat(ProjectGcApi.challengeCheckerRunPath("GCA5DKG", 3305483)).isEqualTo("/api/v1/challenge-checker/gccode:GCA5DKG/prcode:3305483/check");
+    }
+
+    @Test
+    public void runWaitText() {
+        assertThat(ChallengeCheckerRun.waitText(40)).isEqualTo("40 s");
+        assertThat(ChallengeCheckerRun.waitText(0)).isEqualTo("1 s");
+        assertThat(ChallengeCheckerRun.waitText(119)).isEqualTo("119 s");
+        assertThat(ChallengeCheckerRun.waitText(120)).isEqualTo("2 min");
+        assertThat(ChallengeCheckerRun.waitText(3412)).isEqualTo("57 min");
+    }
+
+    @Test
     public void cachedPath() {
         assertThat(ProjectGcApi.challengeCheckerCachedPath("GC4GN1", 3305483)).isEqualTo("/api/v1/challenge-checker/gccode:GC4GN1/prcode:3305483/cached");
     }

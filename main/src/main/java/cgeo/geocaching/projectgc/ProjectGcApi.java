@@ -7,6 +7,7 @@ import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.utils.JsonUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
+import cgeo.geocaching.utils.RxOkHttpUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,16 +15,21 @@ import androidx.annotation.Nullable;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
+import java.util.concurrent.TimeUnit;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import io.reactivex.rxjava3.core.Single;
+import okhttp3.FormBody;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
 
 /**
  * Fork-only, see branch feat/pgc-api: client for the Project-GC REST API.
@@ -37,6 +43,16 @@ public final class ProjectGcApi {
 
     /** exactly this host: www.project-gc.com redirects here, and redirects drop the Authorization header */
     private static final String HOST = "https://project-gc.com";
+    /**
+     * Fork-only, see branch feat/pgc-challenge-checker-run: for running a checker, which may take a minute of CPU
+     * on Project-GC and longer in real time; Cloudflare in front of it answers 524 after about 100 s, so c:geo
+     * waits longer than that and always gets an answer. c:geo's own client gives up after 30 s.
+     */
+    private static final OkHttpClient RUN_CLIENT = new OkHttpClient.Builder()
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(120, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build();
     static final String PATH_USER = "/api/v1/user";
     static final String PATH_PGC_PLUS = "/api/v1/test/pgc-plus";
     static final String PATH_CHALLENGES = "/api/v1/challenges";
@@ -145,17 +161,42 @@ public final class ProjectGcApi {
 
     @NonNull
     private static Single<Result> get(@NonNull final String path) {
+        return Network.getRequest(HOST + path, null, headers(path)).map(ProjectGcApi::toResult);
+    }
+
+    /** the headers of a signed request */
+    @NonNull
+    private static Parameters headers(@NonNull final String path) {
         final long userId = Settings.getGCUserId();
         final String token = Settings.getPgcToken();
         final long unixtime = System.currentTimeMillis() / 1000;
-        final Parameters headers = new Parameters(
+        return new Parameters(
                 "Accept", "application/json",
                 "Authorization", "Bearer " + token,
                 "X-App-ID", String.valueOf(appId()),
                 "X-User-ID", String.valueOf(userId),
                 "X-Unixtime", String.valueOf(unixtime),
                 "X-Signature", signature(appSecret(), unixtime, userId, token, path));
-        return Network.getRequest(HOST + path, null, headers).map(ProjectGcApi::toResult);
+    }
+
+    /**
+     * Fork-only, see branch feat/pgc-challenge-checker-run: runs the challenge checker of a cache for the user. The
+     * answer's data.status is true if the user qualifies. Errors: 404 no checker, 409 another checker of the user is
+     * running, 429 rate limit or quota, 403 refused, 500 the checker failed (timed out, script error).
+     */
+    @NonNull
+    public static Single<Result> runChallengeChecker(@NonNull final String geocode) {
+        final String path = challengeCheckerRunPath(geocode, Settings.getGCUserId());
+        final Request.Builder request = new Request.Builder().url(HOST + path).post(new FormBody.Builder().build());
+        for (final ImmutablePair<String, String> header : headers(path)) {
+            request.header(header.left, header.right);
+        }
+        return RxOkHttpUtils.request(RUN_CLIENT, request.build()).map(ProjectGcApi::toResult);
+    }
+
+    @NonNull
+    static String challengeCheckerRunPath(@NonNull final String geocode, final long userId) {
+        return "/api/v1/challenge-checker/gccode:" + geocode + "/prcode:" + userId + "/check";
     }
 
     @NonNull
