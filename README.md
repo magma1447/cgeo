@@ -346,7 +346,7 @@ run it). There, the status takes the place of the personal note marker.
 
 *Branch: `feat/pgc-challenge-checker-run`*
 
-With Project-GC Plus, the "Challenge" row ends in a "Run checker" link, which runs the cache's challenge
-checker on Project-GC for you. A run can take a minute or longer: meanwhile the link says "Checking…", and you
-can leave the screen. The result replaces the status on the map and in the row. If Project-GC can't run it, for
+With Project-GC Plus, the "Challenge" row has a "Run checker" link after the status, which runs the cache's
+challenge checker on Project-GC for you. A run can take a minute or longer: meanwhile it says "Checking…", and
+you can leave the screen. The result replaces the status on the map and in the row. If Project-GC can't run it, for
 example because the cache has no checker or another of your checkers is running, c:geo says why.
