@@ -41,6 +41,7 @@ Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to off
   - [Hint in the map popup](#hint-in-the-map-popup)
   - [Popups stay open on "set as target"](#popups-stay-open-on-set-as-target)
   - [Update notice for fork nightlies](#update-notice-for-fork-nightlies)
+  - [Map buttons on the details screen](#map-buttons-on-the-details-screen)
   - [Project-GC](#project-gc)
   - [Challenge checker status](#challenge-checker-status)
   - [Running challenge checkers](#running-challenge-checkers)
@@ -299,6 +300,21 @@ navigation app.
 c:geo's own update check never reports fork nightlies. Once an hour the public nightly asks GitHub whether a
 newer nightly of the fork has been published. If so, a blue notice on the home screen offers it: tap it to
 open the release page, or dismiss it to hide that nightly until the next one.
+
+### Map buttons on the details screen
+
+*Branch: `feat/details-map-buttons`*
+
+The compass screen's map button, which opens the map with the cache and a line to it, is also on the details
+screen:
+
+- on the location card, left of the compass;
+- on every waypoint, left of its compass, with a navigate button to the right of it that offers the navigation
+  apps. The waypoint buttons are as large as the waypoint icons on the left.
+
+<img src="docs/fork/map-buttons-details-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/map-buttons-details-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/map-buttons-details-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/map-buttons-details-fork-dark.jpg" width="180" align="middle">
+
+<img src="docs/fork/map-buttons-waypoints-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/map-buttons-waypoints-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/map-buttons-waypoints-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/map-buttons-waypoints-fork-dark.jpg" width="180" align="middle">
 
 ### Project-GC
 
