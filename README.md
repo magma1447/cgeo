@@ -42,7 +42,7 @@ Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to off
   - [Popups stay open on "set as target"](#popups-stay-open-on-set-as-target)
   - [Update notice for fork nightlies](#update-notice-for-fork-nightlies)
   - [Project-GC](#project-gc)
-  - [Challenge checker status on maps](#challenge-checker-status-on-maps)
+  - [Challenge checker status](#challenge-checker-status)
 
 ## How the fork is organised
 
@@ -317,7 +317,7 @@ of it; features that use the API come later.
 
 The Project-GC service is not available in the nightly builds yet.
 
-### Challenge checker status on maps
+### Challenge checker status
 
 *Branch: `feat/pgc-challenge-checker-status`*
 
@@ -330,9 +330,9 @@ run it). There, the status takes the place of the personal note marker.
   challenge cache the map shows, the newest first.
 - If Project-GC's rate limit is reached, c:geo waits as long as Project-GC asks. Meanwhile the map shows a
   warning icon in Project-GC's colours, below c:geo's own status icon; tap it to see how long the wait is.
-- The cache's popup on the map and its details screen have a "Challenge" row, after the cache's status:
-  "Qualified", "Not qualified" or "Unknown", with how long ago the checker last ran, or "Queued" while c:geo
-  waits for Project-GC.
+- The cache's popup on the map and its details screen have a "Challenge" row, after the cache's status: the
+  same icon as on the map, with how long ago the checker last ran, or an hourglass while c:geo waits for
+  Project-GC.
 - The status is kept with the cache, and goes when c:geo removes the cache. Refreshing the cache (in its
   popup or on its details screen) asks Project-GC again.
-- "Challenge checker status on maps" in the Project-GC service settings turns it off.
+- "Challenge checkers" in the Project-GC service settings turns all of this off.
