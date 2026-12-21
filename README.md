@@ -330,8 +330,9 @@ run it). There, the status takes the place of the personal note marker.
   challenge cache the map shows, the newest first.
 - If Project-GC's rate limit is reached, c:geo waits as long as Project-GC asks. Meanwhile the map shows a
   warning icon in Project-GC's colours, below c:geo's own status icon; tap it to see how long the wait is.
-- The cache's popup on the map has a "Challenge" row below the coordinates: "Qualified", "Not qualified" or
-  "Unknown", with how long ago the checker last ran, or "Queued" while c:geo waits for Project-GC.
+- The cache's popup on the map and its details screen have a "Challenge" row, after the cache's status:
+  "Qualified", "Not qualified" or "Unknown", with how long ago the checker last ran, or "Queued" while c:geo
+  waits for Project-GC.
 - The status is kept with the cache, and goes when c:geo removes the cache. Refreshing the cache (in its
   popup or on its details screen) asks Project-GC again.
 - "Challenge checker status on maps" in the Project-GC service settings turns it off.
