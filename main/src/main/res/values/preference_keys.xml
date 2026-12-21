@@ -138,6 +138,8 @@
     <string translatable="false" name="pref_fakekey_pgc_website">fakekey_pgc_website</string>
     <!-- fork-only, see branch feat/pgc-challenge-checker-status -->
     <string translatable="false" name="pref_pgc_challenge_checkers">pgcChallengeCheckers</string>
+    <!-- fork-only, see branch feat/pgc-metadata -->
+    <string translatable="false" name="pref_pgc_metadata">pgcMetadata</string>
     <string translatable="false" name="pref_pgc_challenges_fetched">pgcChallengesFetched</string>
 
     <!-- settings for geokrety.org screen -->

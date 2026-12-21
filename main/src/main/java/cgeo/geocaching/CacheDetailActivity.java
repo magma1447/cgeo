@@ -63,6 +63,8 @@ import cgeo.geocaching.permission.PermissionAction;
 import cgeo.geocaching.permission.PermissionContext;
 import cgeo.geocaching.projectgc.ChallengeCheckerRow;
 import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
+import cgeo.geocaching.projectgc.PgcMetadata;
+import cgeo.geocaching.projectgc.PgcMetadataRows;
 import cgeo.geocaching.sensors.GeoData;
 import cgeo.geocaching.sensors.GeoDirHandler;
 import cgeo.geocaching.sensors.LocationDataProvider;
@@ -1216,6 +1218,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
         cache.refresh(refreshCacheHandler, AndroidRxUtils.refreshScheduler);
         ChallengeCheckerStatus.refresh(cache.getGeocode()); // fork-only, see branch feat/pgc-challenge-checker-status
+        PgcMetadata.refresh(cache.getGeocode()); // fork-only, see branch feat/pgc-metadata
     }
 
     /**
@@ -1521,6 +1524,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             });
             setStatTile(binding.hero.statSize, R.string.cache_size, cache.getSize().getL10n());
             setStatTile(binding.hero.statFavorites, R.string.caches_sort_favorites, formatFavorites(cache));
+            PgcMetadataRows.favoritesTile(binding.hero.statFavorites, cache); // fork-only, see branch feat/pgc-metadata
             if (cache.supportsNamechange()) {
                 cachename.setOnClickListener(v -> Dialogs.input(activity, LocalizationUtils.getString(R.string.cache_name_set), cache.getName(), LocalizationUtils.getString(R.string.caches_sort_name), name -> {
                     cachename.setText(name);
@@ -1594,12 +1598,14 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             if (StringUtils.isNotBlank(cache.getLocation())) {
                 details.add(R.string.cache_location, cache.getLocation());
             }
+            PgcMetadataRows.afterLocation(details, binding.detailsList, cache); // fork-only, see branch feat/pgc-metadata
 
             // cache coordinates
             final CoordinatesFormatSwitcher coordinateSwitcher = details.addCoordinates(cache.getCoords(), coordinateFormatPosition);
             if (coordinateSwitcher != null) {
                 coordinateSwitcher.setOnPositionChangedListener(position -> coordinateFormatPosition = position);
             }
+            PgcMetadataRows.afterCoordinates(binding.detailsList, cache); // fork-only, see branch feat/pgc-metadata
 
             // Latest logs
             details.addLastVisited(cache);
@@ -2017,6 +2023,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
          */
         private void updateFavPointBox() {
             setStatTile(binding.hero.statFavorites, R.string.caches_sort_favorites, formatFavorites(cache));
+            PgcMetadataRows.favoritesTile(binding.hero.statFavorites, cache); // fork-only, see branch feat/pgc-metadata
 
             if (!cache.supportsFavoritePoints() || !cache.isFound()) {
                 binding.favpointBox.setVisibility(View.GONE);
