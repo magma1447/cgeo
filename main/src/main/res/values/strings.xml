@@ -1230,6 +1230,14 @@
     <!-- the age of the newest checker run, e.g. "~3d ago", shown after the status icon -->
     <string name="pgc_challenge_age">~%s ago</string>
     <string name="pgc_challenge_status_paused">Project-GC rate limit</string>
+    <!-- fork-only, see branch feat/pgc-metadata; English only -->
+    <string name="settings_pgc_metadata">Project-GC metadata</string>
+    <string name="settings_pgc_metadata_summary">Shows location, elevation and Wilson score (FP) from Project-GC.</string>
+    <!-- elevation in metres above sea level, after the coordinates (no separator: on most phones it wraps under them) -->
+    <string name="pgc_elevation">%d masl</string>
+    <!-- the favorites tile's middle row: percentage of the finds and Project-GC's Wilson score, "21% · 18W" -->
+    <string name="pgc_favorites_detail_percent">%1$.0f%% · %2$dW</string>
+    <string name="pgc_favorites_detail">%dW</string>
     <!-- fork-only, see branch feat/pgc-challenge-checker-run; English only -->
     <string name="pgc_challenge_run">Run checker</string>
     <string name="pgc_challenge_checking">Checking…</string>

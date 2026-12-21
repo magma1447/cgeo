@@ -21,6 +21,7 @@ import cgeo.geocaching.network.Network;
 import cgeo.geocaching.permission.PermissionAction;
 import cgeo.geocaching.permission.PermissionContext;
 import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
+import cgeo.geocaching.projectgc.PgcMetadata;
 import cgeo.geocaching.projectgc.ProjectGcApi;
 import cgeo.geocaching.search.BaseSuggestionsAdapter;
 import cgeo.geocaching.search.GeocacheSuggestionsAdapter;
@@ -340,6 +341,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
             ProjectGcApi.refreshMembershipInBackground();
             // fork-only, see branch feat/pgc-challenge-checker-status: stored statuses and the challenge list
             ChallengeCheckerStatus.start();
+            PgcMetadata.start(); // fork-only, see branch feat/pgc-metadata
         }
 
         if (Log.isEnabled(Log.LogLevel.DEBUG)) {

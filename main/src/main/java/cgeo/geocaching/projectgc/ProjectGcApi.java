@@ -129,6 +129,20 @@ public final class ProjectGcApi {
         return get(PATH_CHALLENGES);
     }
 
+    /**
+     * Fork-only, see branch feat/pgc-metadata: Project-GC's metadata of one cache: data.elevation (m), region, county,
+     * isChallenge, favoritePointsWilson (all but isChallenge may be null). Plus; 20 a minute, 500 a day.
+     */
+    @NonNull
+    public static Single<Result> pgcMetadata(@NonNull final String geocode) {
+        return get(pgcMetadataPath(geocode));
+    }
+
+    @NonNull
+    static String pgcMetadataPath(@NonNull final String geocode) {
+        return "/api/v1/geocache/pgc-metadata/gccode:" + geocode;
+    }
+
     /** the user's cached checker results for one challenge cache: data[] of tagId, lastRun, status (true = qualifies) */
     @NonNull
     public static Single<Result> challengeCheckerCached(@NonNull final String geocode) {

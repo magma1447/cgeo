@@ -803,6 +803,11 @@ public class Settings {
         return getBoolean(R.string.pref_pgc_challenge_checkers, true);
     }
 
+    /** fork-only, see branch feat/pgc-metadata: location, elevation and Wilson score (FP) from Project-GC */
+    public static boolean isPgcMetadata() {
+        return getBoolean(R.string.pref_pgc_metadata, true);
+    }
+
     /** when the list of challenge caches was last fetched from Project-GC, 0 if never */
     public static long getPgcChallengesFetched() {
         return getLong(R.string.pref_pgc_challenges_fetched, 0L);

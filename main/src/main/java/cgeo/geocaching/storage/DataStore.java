@@ -45,6 +45,7 @@ import cgeo.geocaching.models.bettercacher.Category;
 import cgeo.geocaching.models.bettercacher.Tier;
 import cgeo.geocaching.network.HtmlImage;
 import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
+import cgeo.geocaching.projectgc.PgcMetadata;
 import cgeo.geocaching.search.GeocacheSearchSuggestionCursor;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.sorting.CacheComparator;
@@ -180,7 +181,9 @@ public class DataStore {
         DBEXTENSION_LAST_TRACKABLE_ACTION(8),
         DBEXTENSION_EMOJISTRINGLRU(9),
         // fork-only, see branch feat/pgc-challenge-checker-status: a high id that upstream will not reach
-        DBEXTENSION_PGC_CHALLENGE_STATUS(1000);
+        DBEXTENSION_PGC_CHALLENGE_STATUS(1000),
+        // fork-only, see branch feat/pgc-metadata
+        DBEXTENSION_PGC_METADATA(1001);
 
         public final int id;
         private static final EnumValueMapper<Integer, DBExtensionType> mapper = new EnumValueMapper<>();
@@ -5076,6 +5079,7 @@ public class DataStore {
                     database.delete(dbTableCaches, baseWhereClause, null);
                     // fork-only, see branch feat/pgc-challenge-checker-status: the challenge status goes with the cache
                     ChallengeCheckerStatus.remove(database, geocodes);
+                    PgcMetadata.remove(database, geocodes); // fork-only, see branch feat/pgc-metadata
                     database.delete(dbTableAttributes, baseWhereClause, null);
                     database.delete(dbTableSpoilers, baseWhereClause, null);
                     database.delete(dbTableLogImages, "log_id IN (SELECT _id FROM " + dbTableLogs + " WHERE " + baseWhereClause + ")", null);
