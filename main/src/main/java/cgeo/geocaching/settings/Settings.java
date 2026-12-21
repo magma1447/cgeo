@@ -798,6 +798,20 @@ public class Settings {
         putBoolean(R.string.pref_pgc_plus, plus);
     }
 
+    /** fork-only, see branch feat/pgc-challenge-checker-status */
+    public static boolean isPgcChallengeStatusOnMap() {
+        return getBoolean(R.string.pref_pgc_challenge_status_on_map, true);
+    }
+
+    /** when the list of challenge caches was last fetched from Project-GC, 0 if never */
+    public static long getPgcChallengesFetched() {
+        return getLong(R.string.pref_pgc_challenges_fetched, 0L);
+    }
+
+    public static void setPgcChallengesFetched(final long time) {
+        putLong(R.string.pref_pgc_challenges_fetched, time);
+    }
+
     public static boolean isGCConnectorActive() {
         return getBoolean(R.string.pref_connectorGCActive, false);
     }

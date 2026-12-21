@@ -1,0 +1,113 @@
+package cgeo.geocaching.projectgc;
+
+import cgeo.geocaching.R;
+import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
+import cgeo.geocaching.ui.ViewUtils;
+import cgeo.geocaching.utils.Log;
+
+import androidx.annotation.NonNull;
+
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.LinkedBlockingDeque;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/**
+ * Fork-only, see branch feat/pgc-challenge-checker-status: asks Project-GC for the user's challenge checker status
+ * of one challenge cache after another (GET .../challenge-checker/gccode:{gc}/prcode:{user}/cached).
+ * <br>
+ * Newest first, so that the caches on the map right now come first. c:geo does no rate limiting of its own: when
+ * Project-GC answers 429, the queue pauses for as long as the answer's rateLimit.waitFor says, and a short toast
+ * tells the user so. Each geocode is asked
+ * at most once per app run unless its answer is stored and later forgotten (refresh).
+ */
+public final class ChallengeCheckerQueue {
+
+    private static final long RETRY_AFTER_ERROR_SECONDS = 60;
+    /** cap on the server's waitFor, which can be huge (Project-GC's own test endpoint) */
+    private static final long MAX_PAUSE_SECONDS = 3600;
+
+    private static final LinkedBlockingDeque<String> QUEUE = new LinkedBlockingDeque<>();
+    /** queued, being asked, or given up on in this app run */
+    private static final Set<String> SEEN = ConcurrentHashMap.newKeySet();
+    private static final AtomicBoolean RUNNING = new AtomicBoolean(false);
+
+    private ChallengeCheckerQueue() {
+        // utility class
+    }
+
+    /** queues a challenge cache, first in line; nothing if it was queued before in this app run */
+    static void add(@NonNull final String geocode) {
+        if (SEEN.add(geocode)) {
+            QUEUE.addFirst(geocode);
+            if (RUNNING.compareAndSet(false, true)) {
+                final Thread worker = new Thread(ChallengeCheckerQueue::work, "pgc-challenge-checker-queue");
+                worker.setDaemon(true);
+                worker.start();
+            }
+        }
+    }
+
+    /** lets a refreshed geocode be queued again */
+    public static void allowAgain(@NonNull final String geocode) {
+        SEEN.remove(geocode);
+    }
+
+    private static void work() {
+        while (true) {
+            final String geocode;
+            try {
+                geocode = QUEUE.takeFirst();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                RUNNING.set(false);
+                return;
+            }
+            final long pauseSeconds = ask(geocode);
+            if (pauseSeconds > 0) {
+                try {
+                    Thread.sleep(TimeUnit.SECONDS.toMillis(pauseSeconds));
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    RUNNING.set(false);
+                    return;
+                }
+            }
+        }
+    }
+
+    /** asks for one geocode; returns how many seconds to pause before the next request */
+    private static long ask(@NonNull final String geocode) {
+        if (!ChallengeCheckerStatus.canAsk()) {
+            return 0; // turned off or no longer set up: drop it, it stays in SEEN for this app run
+        }
+        try {
+            final ProjectGcApi.Result result = ProjectGcApi.challengeCheckerCached(geocode).blockingGet();
+            if (result.isSuccessful()) {
+                ChallengeCheckerStatus.store(geocode, result.data());
+                GeocacheChangedBroadcastReceiver.sendBroadcast(geocode); // the map redraws its marker
+                return 0;
+            }
+            if (result.code == 429) {
+                QUEUE.addFirst(geocode);
+                final long pause = Math.min(MAX_PAUSE_SECONDS, Math.max(1, result.waitForSeconds()));
+                // one toast per pause: the worker sends nothing while it waits, so no second 429 can come meanwhile
+                ViewUtils.showShortToast(null, R.string.pgc_challenge_status_rate_limited, pause);
+                return pause;
+            }
+            if (result.code == 401 || result.code == 403) {
+                // credentials or membership: every other request would fail the same way
+                Log.w("Project-GC: challenge checker status refused (" + result.message() + "), queue emptied");
+                QUEUE.clear();
+                return 0;
+            }
+            Log.w("Project-GC: challenge checker status of " + geocode + " failed: " + result.message());
+            return 0;
+        } catch (RuntimeException e) {
+            Log.w("Project-GC: challenge checker status of " + geocode + " failed, retrying later", e);
+            QUEUE.addLast(geocode);
+            return RETRY_AFTER_ERROR_SECONDS;
+        }
+    }
+}

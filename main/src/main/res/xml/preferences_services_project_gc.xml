@@ -32,6 +32,18 @@
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
+    <!-- fork-only, see branch feat/pgc-challenge-checker-status -->
+    <PreferenceCategory
+        android:title="@string/settings_pgc_features"
+        app:iconSpaceReserved="false">
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="@string/pref_pgc_challenge_status_on_map"
+            android:title="@string/settings_pgc_challenge_status_on_map"
+            android:summary="@string/settings_pgc_challenge_status_on_map_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:title="@string/settings_information"
         app:iconSpaceReserved="false">
