@@ -43,6 +43,7 @@ Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to off
   - [Update notice for fork nightlies](#update-notice-for-fork-nightlies)
   - [Project-GC](#project-gc)
   - [Challenge checker status](#challenge-checker-status)
+  - [Running challenge checkers](#running-challenge-checkers)
 
 ## How the fork is organised
 
@@ -340,3 +341,12 @@ run it). There, the status takes the place of the personal note marker.
 - "Challenge checkers" in the Project-GC service settings turns all of this off.
 
 <img src="docs/fork/challenge-popup-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/challenge-popup-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/challenge-popup-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/challenge-popup-fork-dark.jpg" width="180" align="middle">
+
+### Running challenge checkers
+
+*Branch: `feat/pgc-challenge-checker-run`*
+
+With Project-GC Plus, the "Challenge" row ends in a "Run checker" link, which runs the cache's challenge
+checker on Project-GC for you. A run can take a minute or longer: meanwhile the link says "Checking…", and you
+can leave the screen. The result replaces the status on the map and in the row. If Project-GC can't run it, for
+example because the cache has no checker or another of your checkers is running, c:geo says why.
