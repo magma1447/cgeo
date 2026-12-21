@@ -368,3 +368,5 @@ With Project-GC Plus, the details screen of a cache shows Project-GC's location,
 
 c:geo asks Project-GC when you open the details screen of a cache, keeps the answer with the cache, and asks
 again when you refresh the cache. "Project-GC metadata" in the Project-GC service settings turns it off.
+
+<img src="docs/fork/metadata-details-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/metadata-details-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/metadata-details-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/metadata-details-fork-dark.jpg" width="180" align="middle">
