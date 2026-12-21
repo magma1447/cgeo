@@ -1,6 +1,7 @@
 package cgeo.geocaching.settings.fragments;
 
 import cgeo.geocaching.R;
+import cgeo.geocaching.projectgc.ProjectGcApi;
 import cgeo.geocaching.settings.Settings;
 import static cgeo.geocaching.utils.SettingsUtils.setPrefSummaryActiveStatus;
 
@@ -20,6 +21,8 @@ public class PreferenceServicesFragment extends BasePreferenceFragment {
         // display connectors' activation status
         setPrefSummaryActiveStatus(this, R.string.pref_fakekey_gc_authorization, Settings.isGCConnectorActive());
         setPrefSummaryActiveStatus(this, R.string.pref_connectorALActive, Settings.isGCConnectorActive() && Settings.isALConnectorActive());
+        // fork-only, see branch feat/pgc-api
+        setPrefSummaryActiveStatus(this, R.string.pref_fakekey_pgc_settings, ProjectGcApi.isActive());
         setPrefSummaryActiveStatus(this, R.string.pref_fakekey_ocde_authorization, Settings.isOCConnectorActive(R.string.pref_connectorOCActive));
         setPrefSummaryActiveStatus(this, R.string.pref_fakekey_ocpl_authorization, Settings.isOCConnectorActive(R.string.pref_connectorOCPLActive));
         setPrefSummaryActiveStatus(this, R.string.pref_fakekey_ocnl_authorization, Settings.isOCConnectorActive(R.string.pref_connectorOCNLActive));

@@ -76,6 +76,14 @@ public final class GCUtils {
         return idToCode("GL", gcId);
     }
 
+    /**
+     * Fork-only, see branch feat/pgc-api: the numeric user ID of a geocaching.com profile code ("PR40QDD" is
+     * 3305483). Profile codes use the same encoding as geocodes. 0 for invalid codes.
+     */
+    public static long userCodeToUserId(@Nullable final String userCode) {
+        return codeToId("PR", userCode);
+    }
+
     private static long codeToId(final String expectedPraefix, final String code) {
         return codeToId(expectedPraefix, code, false);
     }

@@ -33,4 +33,8 @@
 
     <!-- Geocaching.com public ALC API -->
     <string name="alc_consumer_key" translatable="false">@alc.consumer.key@</string>
+
+    <!-- Project-GC API (fork-only, see branch feat/pgc-api) -->
+    <string name="pgc_app_id" translatable="false">@pgc.app.id@</string>
+    <string name="pgc_app_secret" translatable="false">@pgc.app.secret@</string>
 </resources>

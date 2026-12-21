@@ -764,6 +764,40 @@ public class Settings {
         }
     }
 
+    /** fork-only, see branch feat/pgc-api: the numeric geocaching.com user ID, learned at login; 0 while unknown */
+    public static long getGCUserId() {
+        return getLong(R.string.pref_gc_user_id, 0L);
+    }
+
+    public static void setGCUserId(final long userId) {
+        if (userId > 0) {
+            putLong(R.string.pref_gc_user_id, userId);
+        }
+    }
+
+    /** fork-only, see branch feat/pgc-api */
+    public static boolean isPgcConnectorActive() {
+        return getBoolean(R.string.pref_connectorPgcActive, false);
+    }
+
+    @NonNull
+    public static String getPgcToken() {
+        return StringUtils.trim(getString(R.string.pref_pgc_token, StringUtils.EMPTY));
+    }
+
+    public static void setPgcToken(@Nullable final String token) {
+        putString(R.string.pref_pgc_token, StringUtils.trimToEmpty(token));
+    }
+
+    /** whether Project-GC confirmed a Plus membership at the last check */
+    public static boolean isPgcPlus() {
+        return getBoolean(R.string.pref_pgc_plus, false);
+    }
+
+    public static void setPgcPlus(final boolean plus) {
+        putBoolean(R.string.pref_pgc_plus, plus);
+    }
+
     public static boolean isGCConnectorActive() {
         return getBoolean(R.string.pref_connectorGCActive, false);
     }

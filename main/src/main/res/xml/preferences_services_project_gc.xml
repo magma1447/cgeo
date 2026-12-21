@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- fork-only, see branch feat/pgc-api -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:key="@string/preference_screen_pgc"
+    android:title="@string/settings_title_pgc">
+
+    <PreferenceCategory
+        android:title="@string/settings_settings"
+        app:iconSpaceReserved="false">
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="@string/pref_connectorPgcActive"
+            android:title="@string/settings_service_activate"
+            android:summary="@string/settings_pgc_summary"
+            app:iconSpaceReserved="false" />
+        <Preference
+            android:key="@string/pref_fakekey_pgc_userid"
+            android:title="@string/settings_pgc_userid_title"
+            android:selectable="false"
+            app:iconSpaceReserved="false" />
+        <EditTextPreference
+            android:key="@string/pref_pgc_token"
+            android:title="@string/settings_pgc_token_title"
+            android:dialogMessage="@string/settings_pgc_token_dialog"
+            app:iconSpaceReserved="false" />
+        <Preference
+            android:key="@string/pref_fakekey_pgc_test"
+            android:title="@string/settings_pgc_test_title"
+            android:summary="@string/settings_pgc_test_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/settings_information"
+        app:iconSpaceReserved="false">
+        <Preference
+            android:key="@string/pref_fakekey_pgc_website"
+            android:title="@string/settings_pgc_website"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
