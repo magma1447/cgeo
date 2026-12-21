@@ -154,6 +154,7 @@ public abstract class AbstractDialogFragment extends Fragment implements CacheMe
         final String cacheSize = cache.showSize() ? " (" + cache.getSize().getL10n() + ")" : "";
         details.add(R.string.cache_type, cacheType + cacheSize);
         details.addCacheState(cache);
+        ChallengeCheckerRow.add(details, cache); // fork-only, see branch feat/pgc-challenge-checker-status
 
         final TextView ownDistance = getOwnDistanceView();
         if (ownDistance != null) {
@@ -193,7 +194,6 @@ public abstract class AbstractDialogFragment extends Fragment implements CacheMe
         if (coordinateSwitcher != null) {
             coordinateSwitcher.setOnPositionChangedListener(position -> coordinateFormatPosition = position);
         }
-        ChallengeCheckerRow.add(details, cache); // fork-only, see branch feat/pgc-challenge-checker-status
 
         // Latest logs
         details.addLatestLogs(cache);
