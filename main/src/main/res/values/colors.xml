@@ -77,4 +77,8 @@
     <color name="attribute_category_surroundings">#ff324148</color>
     <color name="attribute_category_transport">#ff000000</color>
     <color name="attribute_strikethrough">#ffb71c1c</color>
+
+    <!-- fork-only, see branch feat/pgc-challenge-checker-status: Project-GC's favicon colours -->
+    <color name="pgc_sand">#EDE6CF</color>
+    <color name="pgc_green">#91A26C</color>
 </resources>

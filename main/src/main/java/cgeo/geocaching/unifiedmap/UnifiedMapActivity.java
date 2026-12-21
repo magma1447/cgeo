@@ -38,6 +38,7 @@ import cgeo.geocaching.models.MapSelectableItem;
 import cgeo.geocaching.models.Route;
 import cgeo.geocaching.models.RouteItem;
 import cgeo.geocaching.models.Waypoint;
+import cgeo.geocaching.projectgc.ChallengeCheckerPauseIcon;
 import cgeo.geocaching.sensors.GeoDirHandler;
 import cgeo.geocaching.sensors.LocationDataProvider;
 import cgeo.geocaching.service.CacheDownloaderService;
@@ -324,6 +325,7 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
             }
         });
         add429observer();
+        ChallengeCheckerPauseIcon.observe(this); // fork-only, see branch feat/pgc-challenge-checker-status
 
         findViewById(R.id.map_zoomin).setOnTouchListener(new RepeatOnHoldListener(500, v -> {
             if (mapFragment != null) {

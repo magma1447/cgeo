@@ -105,6 +105,7 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/live_map_status_container"
         style="@style/map_shadowcontainer"
         android:layout_marginLeft="13dp"
         android:layout_below="@+id/map_compassrosecontainer">
@@ -114,6 +115,22 @@
             style="@style/map_overlaybutton_bg"
             android:visibility="gone"
             android:background="@drawable/map_bearing_background" />
+    </LinearLayout>
+
+    <!-- fork-only, see branch feat/pgc-challenge-checker-status: Project-GC's rate-limit pause, in its colours -->
+    <LinearLayout
+        style="@style/map_shadowcontainer"
+        android:layout_marginLeft="13dp"
+        android:layout_below="@id/live_map_status_container">
+        <ImageView
+            android:id="@+id/pgc_challenge_status_paused"
+            style="@style/map_overlaybutton_bg"
+            android:visibility="gone"
+            android:src="@drawable/warning"
+            android:contentDescription="@string/pgc_challenge_status_paused"
+            app:tint="@color/pgc_green"
+            android:background="@drawable/map_bearing_background"
+            android:backgroundTint="@color/pgc_sand" />
     </LinearLayout>
 
     <LinearLayout

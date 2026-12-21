@@ -1,11 +1,11 @@
 package cgeo.geocaching.projectgc;
 
-import cgeo.geocaching.R;
 import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
-import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.utils.Log;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -18,8 +18,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * of one challenge cache after another (GET .../challenge-checker/gccode:{gc}/prcode:{user}/cached).
  * <br>
  * Newest first, so that the caches on the map right now come first. c:geo does no rate limiting of its own: when
- * Project-GC answers 429, the queue pauses for as long as the answer's rateLimit.waitFor says, and a short toast
- * tells the user so. Each geocode is asked
+ * Project-GC answers 429, the queue pauses for as long as the answer's rateLimit.waitFor says, and the map shows
+ * an icon meanwhile (see {@link #pausedUntil()}). Each geocode is asked
  * at most once per app run unless its answer is stored and later forgotten (refresh).
  */
 public final class ChallengeCheckerQueue {
@@ -32,6 +32,8 @@ public final class ChallengeCheckerQueue {
     /** queued, being asked, or given up on in this app run */
     private static final Set<String> SEEN = ConcurrentHashMap.newKeySet();
     private static final AtomicBoolean RUNNING = new AtomicBoolean(false);
+    /** when a rate-limit pause ends, in ms; 0 while there is none */
+    private static final MutableLiveData<Long> PAUSED_UNTIL = new MutableLiveData<>(0L);
 
     private ChallengeCheckerQueue() {
         // utility class
@@ -47,6 +49,12 @@ public final class ChallengeCheckerQueue {
                 worker.start();
             }
         }
+    }
+
+    /** when the current rate-limit pause ends (System.currentTimeMillis()), 0 while there is none */
+    @NonNull
+    public static LiveData<Long> pausedUntil() {
+        return PAUSED_UNTIL;
     }
 
     /** lets a refreshed geocode be queued again */
@@ -70,9 +78,11 @@ public final class ChallengeCheckerQueue {
                     Thread.sleep(TimeUnit.SECONDS.toMillis(pauseSeconds));
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
+                    PAUSED_UNTIL.postValue(0L);
                     RUNNING.set(false);
                     return;
                 }
+                PAUSED_UNTIL.postValue(0L);
             }
         }
     }
@@ -92,8 +102,7 @@ public final class ChallengeCheckerQueue {
             if (result.code == 429) {
                 QUEUE.addFirst(geocode);
                 final long pause = Math.min(MAX_PAUSE_SECONDS, Math.max(1, result.waitForSeconds()));
-                // one toast per pause: the worker sends nothing while it waits, so no second 429 can come meanwhile
-                ViewUtils.showShortToast(null, R.string.pgc_challenge_status_rate_limited, pause);
+                PAUSED_UNTIL.postValue(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(pause));
                 return pause;
             }
             if (result.code == 401 || result.code == 403) {
