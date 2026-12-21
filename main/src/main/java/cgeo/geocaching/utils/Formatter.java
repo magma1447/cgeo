@@ -419,7 +419,7 @@ public final class Formatter {
         } else if (days < DAYS_PER_MONTH) {
             age = days + "d";
         } else if (days < 365) {
-            age = (days / DAYS_PER_MONTH) + "mo";
+            age = (int) (days / DAYS_PER_MONTH) + "mo";
         } else {
             age = (days / 365) + "y";
         }
