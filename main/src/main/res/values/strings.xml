@@ -2324,6 +2324,7 @@
     <string name="home_notice_check">Check</string>
     <string name="home_notice_open">Open</string>
     <string name="home_notice_details">Details</string>
+    <string name="home_notice_forkupdate">A new nightly of this c:geo fork is available</string>
     <string name="home_notice_dismiss">Dismiss</string>
     <string name="home_notice_mapupdate">Check for updates of map and theme files</string>
     <string name="home_notice_tileupdate">Check for updates of downloaded routing data</string>

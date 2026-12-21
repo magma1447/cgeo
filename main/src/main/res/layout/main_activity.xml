@@ -204,6 +204,15 @@
             android:layout_marginTop="8dp"
             android:visibility="gone" />
 
+        <!-- fork-only, see branch feat/fork-update-check: a newer nightly of the fork -->
+        <include
+            android:id="@+id/forkupdate"
+            layout="@layout/mainactivity_action_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
     </LinearLayout>
 
     <include

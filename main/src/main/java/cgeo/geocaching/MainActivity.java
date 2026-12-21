@@ -16,6 +16,7 @@ import cgeo.geocaching.downloader.DownloaderUtils;
 import cgeo.geocaching.downloader.PendingDownloadsActivity;
 import cgeo.geocaching.enumerations.QuickLaunchItem;
 import cgeo.geocaching.helper.UsefulAppsActivity;
+import cgeo.geocaching.network.ForkUpdateChecker;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.permission.PermissionAction;
 import cgeo.geocaching.permission.PermissionContext;
@@ -97,6 +98,7 @@ import com.google.android.material.button.MaterialButton;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
+import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.functions.Consumer;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
@@ -125,6 +127,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
      * initialization with an empty subscription
      */
     private final CompositeDisposable resumeDisposables = new CompositeDisposable();
+    private Disposable forkUpdateSubscription = Disposable.disposed();
 
     private final PermissionAction<Void> askLocationPermissionAction = PermissionAction.register(this, PermissionContext.LOCATION, b -> binding.locationStatus.updatePermissions());
 
@@ -330,6 +333,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
             binding.locationStatus.setPermissionRequestCallback(() -> this.askLocationPermissionAction.launch(null));
 
             configureMessageCenterPolling();
+            configureForkUpdateNotice();
         }
 
         if (Log.isEnabled(Log.LogLevel.DEBUG)) {
@@ -400,6 +404,29 @@ public class MainActivity extends AbstractNavigationBarActivity {
     @NonNull
     protected Insets calculateInsetsForActivityContent(@NonNull final Insets def) {
         return calculateInsetsWithToolbarInPortrait(def);
+    }
+
+    /**
+     * Fork-only, see branch feat/fork-update-check: a notice offers a newer nightly of the fork. Only the public
+     * nightly checks (see ForkUpdateChecker); dismissing the notice hides that nightly, the next one shows again.
+     */
+    private void configureForkUpdateNotice() {
+        ForkUpdateChecker.start();
+        forkUpdateSubscription = ForkUpdateChecker.NEWER_NIGHTLY
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(newer -> {
+                    if (!newer.isPresent() || newer.get().commit.equals(Settings.getString(R.string.pref_fork_update_dismissed, ""))) {
+                        return;
+                    }
+                    final ForkUpdateChecker.Release release = newer.get();
+                    displayActionItem(R.id.forkupdate, R.string.home_notice_forkupdate, false, open -> {
+                        if (open) {
+                            ShareUtils.openUrl(this, release.url);
+                        } else {
+                            Settings.putString(R.string.pref_fork_update_dismissed, release.commit);
+                        }
+                    });
+                });
     }
 
     private void configureMessageCenterPolling() {
@@ -610,6 +637,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
     @Override
     public void onDestroy() {
         initialized = false;
+        forkUpdateSubscription.dispose();
 
         super.onDestroy();
     }
@@ -851,7 +879,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
         // the whole notice is tappable, the chevron shows that; its description names the action
         notice.findViewById(R.id.action_item_chevron).setContentDescription(LocalizationUtils.getString(
                 layout == R.id.missingLocationPermission ? R.string.home_notice_grant
-                : layout == R.id.mcupdate ? R.string.home_notice_open
+                : layout == R.id.mcupdate || layout == R.id.forkupdate ? R.string.home_notice_open
                 : R.string.home_notice_check));
 
         // tap carries out the action, dismiss (or long tap) postpones it
