@@ -317,6 +317,8 @@ of it; features that use the API come later.
 
 The Project-GC service is not available in the nightly builds yet.
 
+<img src="docs/fork/pgc-settings-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/pgc-settings-fork-dark.jpg" width="180" align="middle">
+
 ### Challenge checker status
 
 *Branch: `feat/pgc-challenge-checker-status`*
@@ -336,3 +338,5 @@ run it). There, the status takes the place of the personal note marker.
 - The status is kept with the cache, and goes when c:geo removes the cache. Refreshing the cache (in its
   popup or on its details screen) asks Project-GC again.
 - "Challenge checkers" in the Project-GC service settings turns all of this off.
+
+<img src="docs/fork/challenge-popup-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/challenge-popup-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/challenge-popup-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/challenge-popup-fork-dark.jpg" width="180" align="middle">
