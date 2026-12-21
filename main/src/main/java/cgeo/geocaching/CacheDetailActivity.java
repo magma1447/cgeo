@@ -61,6 +61,7 @@ import cgeo.geocaching.network.HtmlImage;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.permission.PermissionAction;
 import cgeo.geocaching.permission.PermissionContext;
+import cgeo.geocaching.projectgc.ChallengeCheckerRow;
 import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
 import cgeo.geocaching.sensors.GeoData;
 import cgeo.geocaching.sensors.GeoDirHandler;
@@ -1533,6 +1534,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 details.addAlcMode(cache);
             }
             details.addCacheState(cache);
+            ChallengeCheckerRow.add(details, cache); // fork-only, see branch feat/pgc-challenge-checker-status
 
             // live distance and direction, updated by CacheDetailsGeoDirHandler
             final TextView heroDistance = binding.hero.heroDistance;
