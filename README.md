@@ -333,7 +333,7 @@ run it). There, the status takes the place of the personal note marker.
 
 - c:geo fetches Project-GC's list of challenge caches once every 24 hours, and asks for your status of each
   challenge cache the map shows, the newest first.
-- If Project-GC's rate limit is reached, c:geo waits as long as Project-GC asks, and says so in a short
-  message.
+- If Project-GC's rate limit is reached, c:geo waits as long as Project-GC asks. Meanwhile the map shows a
+  warning icon in Project-GC's colours, below c:geo's own status icon; tap it to see how long the wait is.
 - The status is kept with the cache, and goes when c:geo removes the cache.
 - "Challenge checker status on maps" in the Project-GC settings turns it off.
