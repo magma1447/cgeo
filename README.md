@@ -1,142 +1,322 @@
 <img align="right" src="main/src/main/res/mipmap-xxhdpi/ic_launcher_round.png">
 
-# c:geo
+# c:geo, magma1447's fork
 
-[c:geo](https://www.cgeo.org/) is an open-source, full-featured, always ready-to-go client for geocaching.com (unofficial).
-It also offers basic support for other geocaching platforms.
-It does not require a web browser or exports - just download and start right away.
+A personal fork of [c:geo](https://github.com/cgeo/cgeo), the open-source geocaching app for Android.
+It follows upstream's `master` closely and adds a Material 3 look, a redesign of the main screens and
+a few features of its own. For c:geo itself, how to build it and how to contribute, see the
+[upstream README](https://github.com/cgeo/cgeo#readme).
 
-## Want to contribute?
+This fork is not affiliated with the c:geo team. A build of it is published every night as the
+["nightly" release](https://github.com/magma1447/cgeo/releases/tag/nightly): a debug build without any API keys, so
+Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to official c:geo.
 
-Perfect! Please **tell us in the [issue tracker](https://github.com/cgeo/cgeo/issues) before hacking** on your great new feature.
-It would be bad for you to have implemented something great but we can't include it because it doesn't fit the existing architecture and code.
+<sub><b>Light theme</b></sub><br>
+<img src="docs/fork/home-fork.jpg" width="200"> <img src="docs/fork/list-fork.jpg" width="200"> <img src="docs/fork/details-fork.jpg" width="200"> <img src="docs/fork/map-popup-fork.jpg" width="200">
 
-### Starting points for contribution
+<sub><b>Dark theme</b></sub><br>
+<img src="docs/fork/home-fork-dark.jpg" width="200"> <img src="docs/fork/list-fork-dark.jpg" width="200"> <img src="docs/fork/details-fork-dark.jpg" width="200"> <img src="docs/fork/map-popup-fork-dark.jpg" width="200">
 
-You can also take a look at the [project page](https://github.com/cgeo/cgeo/projects) of our repository.
-We have a list of [good first issues](https://github.com/cgeo/cgeo/contribute), that might be suitable for your first contribution, and a collection of [high priority issues](https://github.com/cgeo/cgeo/issues?q=is%3Aissue+is%3Aopen+label%3A%22Prio+-+High%22).
+## Index
 
-## Project status
+- [How the fork is organised](#how-the-fork-is-organised)
+- [How to install](#how-to-install)
+  - [Data and folders](#data-and-folders)
+  - [Google Maps](#google-maps)
+- [Features](#features)
+  - [Fetch all logs](#fetch-all-logs)
+  - [Sizes in KiB and MiB](#sizes-in-kib-and-mib)
+  - [Material 3 theme](#material-3-theme)
+  - [Material 3 corrections](#material-3-corrections)
+  - [Home: cards](#home-cards)
+  - [Home: notices](#home-notices)
+  - [Home: fits short screens](#home-fits-short-screens)
+  - [Cache list as cards](#cache-list-as-cards)
+  - [Cache details as cards](#cache-details-as-cards)
+  - [Stored-cache actions behind one button](#stored-cache-actions-behind-one-button)
+  - [Hint and personal note on the details page](#hint-and-personal-note-on-the-details-page)
+  - [Translation](#translation)
+  - [Log entries](#log-entries)
+  - [Map popups](#map-popups)
+  - [Hint in the map popup](#hint-in-the-map-popup)
+  - [Popups stay open on "set as target"](#popups-stay-open-on-set-as-target)
+  - [Update notice for fork nightlies](#update-notice-for-fork-nightlies)
+  - [Project-GC](#project-gc)
 
-[![Build Status](https://ci.cgeo.org/view/Continous%20Integration/job/cgeo-CI_commit-build/badge/icon)](https://ci.cgeo.org/view/Continous%20Integration/job/cgeo-CI_commit-build/)<br>
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/7e23148260a94e248b928800497006db)](https://www.codacy.com/gh/cgeo/cgeo/dashboard)<br>
-[![Crowdin](https://badges.crowdin.net/cgeo/localized.svg)](https://crowdin.com/project/cgeo)
+## How the fork is organised
 
-## Get the source
+- `master` is upstream's `master`, unchanged.
+- Every feature below is a branch of its own. The branches are stacked in the order of this README:
+  each one starts where the one before it ends, so it holds its own feature plus everything before it.
+- `build/magma1447` is the top of the stack: every feature, plus this README.
+- Every night the whole stack is rebased onto the commit of upstream's latest successful nightly build,
+  checked and published.
 
-**Fork** the [project source code](https://github.com/cgeo/cgeo), make changes to your clone, and [create a pull request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/about-pull-requests) afterwards.
+Each feature shows upstream c:geo → this fork, first in the light theme, then in the dark theme. They are
+taken on the same emulator with the same sample caches, and show the whole fork, so later features are
+visible in them too.
 
-Note: make sure to really **fork** the source code, **do not** just clone the main c:geo repository. Then work locally with a clone of your fork.
-Otherwise you won't be able to bring your changes into c:geo later.
-If you are a github / git beginner and don't know what this means, consult our [git/github setup page for beginners](https://github.com/cgeo/cgeo/wiki/Working-on-c%3Ageo-for-git-beginners).
+## How to install
 
-### Branches
+The fork is a **debug build**, so Android treats it like any app from outside an app store:
 
-- `master` is for the development of new features. Nightly builds are created from this branch.
-- `release` is for all bug fixes of already existing features. So if a bug is reported in a released version, it should be fixed on this branch (and merged to `master` afterwards).
+1. On the phone, open the [nightly release](https://github.com/magma1447/cgeo/releases/tag/nightly) and
+   download the APK.
+2. Open it. The first time, Android asks you to allow your browser (or file manager) to install unknown
+   apps: allow it. Google Play Protect may warn that the app comes from an unknown developer. It is signed
+   with this fork's own debug key, not by the c:geo team.
+3. Later nightlies install over it as updates, and your data stays.
 
-Note: Regular merging of `release` to `master` (after changes have been done on `release`) is highly recommended to avoid unnecessary merge conflicts later on.
+Next to other c:geo installations:
 
-A more complex bugfix can first be tested against the `master` branch and integrated in the nightly builds while kept compatible with the `release` branch for a later integration.
-Such a procedure is [described in the wiki](https://github.com/cgeo/cgeo/wiki/How-to-get-a-bug-fix-into-the-release).
+- **Official c:geo** (release or nightly, app ID `cgeo.geocaching`): installs next to it. The fork has its
+  own app ID (`cgeo.geocaching.developer`), the developer icon, and its own settings and stored caches.
+- **Other c:geo debug builds**, for example one built from upstream's source: not side by side. They use
+  the same app ID, and since they are signed with a different key, Android refuses to install one over the
+  other. Uninstall the other one first; that deletes its data, so back it up before.
 
-## Setting up an IDE
+### Data and folders
 
-The standard IDE for Android projects is Android Studio, which is based on IntelliJ IDEA.
-We use it for the development of c:geo.
+Each app keeps its stored caches, lists, logs and settings in its own private storage, which belongs to its
+app ID, so the fork and official c:geo never share them. What they can share is the *base folder for public
+local data* (Settings → System), which you pick when the app is set up. It holds offline maps and map themes,
+routing data, GPX files, backups, field notes, spoiler images, log files and Wherigo cartridges.
 
-Details for setting up the IDE are described in the wiki (https://github.com/cgeo/cgeo/wiki/IDE).
+- **Same base folder as official c:geo:** works, and the offline maps and routing data exist only once. On
+  first start the fork offers to restore the newest backup in that folder, which is the easiest way to take
+  your data along: make a backup in official c:geo (*Backup / restore* in the menu) before installing.
+  The catch: the backups of both apps then share one backup folder, and c:geo counts them together when it
+  removes old ones (it keeps the four newest automatic backups, and as many manual ones as configured). So
+  one app's backups can push out the other's, and *Restore* picks the newest backup, whichever app made it.
+- **A base folder of its own:** if you back up both apps, give the fork its own base folder. To still share
+  the big downloads, point only its offline maps folder (Settings → Map Sources) and its routing data
+  folder (Settings → Routing / Navigation) at official c:geo's folders.
 
-## Build
+### Google Maps
 
-### Prerequisites
+Google Maps does not work in the public build, because the build contains no API key; the OpenStreetMap-based
+map sources do. If you want Google Maps, you can build the fork yourself with a key of your own:
 
-- [Android SDK](https://developer.android.com/studio) (latest version) including Google APIs (at least) V26, Google repository, and Android support repository. (File => Settings, Appearance & Behaviour => System Settings => Android SDK, Check "Show Package Details" on "SDK Platforms" tab and check subpackages as needed.)
-- If you use Microsoft Windows, [Google USB Driver](https://developer.android.com/sdk/win-usb.html) to install the application on the smartphone.
-- You need to provide several API keys for compiling the app (see following sections for details).
+1. Get a free *Maps SDK for Android* key from Google, see
+   [Get an API key](https://developers.google.com/maps/documentation/android-sdk/get-api-key).
+2. Copy `templates/private.properties` to the root of the repository and put the key in `maps.api2.key`.
+3. Build the branch `build/magma1447`, as described in upstream's README under
+   [API keys installation](https://github.com/cgeo/cgeo#api-keys-installation). If
+   `main/src/main/res/values/keys.xml` exists from an earlier build, delete it first, otherwise the key is
+   not picked up.
 
-### API keys
+## Features
 
-For the full usability of c:geo you need some API keys for Google Maps and the opencaching sites.
-You can leave all entries in the configuration empty, but then Google Maps and the Opencaching sites will not work.
+### Fetch all logs
 
-For using the Google Maps function, it is necessary to have a Google Maps API v2 key. For this, follow
-* [Maps SDK for Android: Get an API Key](https://developers.google.com/maps/documentation/android-sdk/get-api-key)
+*Branch: `feat/fetch-all-logs`*
 
-The key itself is free and you don't have to enter any credit card info (although the web form seems to force you to).
+Upstream loads only the first page of a cache's logbook from geocaching.com, so older logs never reach the
+app. The menu of the logbook page gets a "Fetch all logs" action: it pages through the whole logbook, shows
+its progress while doing so, and stores every log.
 
-To be able to use Google Maps you need to use a Google API-enabled image, so make sure to select the right image for your emulator/device, otherwise Google Maps won't be offered as a map provider in c:geo.
+Upstream also shows at most 100 stored logs; here all of them are shown.
 
-Request your personal API key for the various [OpenCaching](https://www.opencaching.eu/) sites we support.
-If you leave these blank, those networks will remain disabled.
-* [opencaching.de OKAPI signup](https://www.opencaching.de/okapi/signup.html)
-* [opencaching.pl OKAPI signup](https://opencaching.pl/okapi/signup.html)
-* [opencaching.ro OKAPI signup](https://www.opencaching.ro/okapi/signup.html)
-* [opencaching.nl OKAPI signup](https://www.opencaching.nl/okapi/signup.html)
-* [opencaching.us OKAPI signup](https://www.opencaching.us/okapi/signup.html)
-* [opencache.uk OKAPI signup](https://opencache.uk/okapi/signup.html)
+### Sizes in KiB and MiB
 
-To obtain an API key for [geocaching.su](https://geocaching.su/) you need to request access from [administration](https://geocaching.su/?pn=1).
-Keys are generated manually on request.
+*Branch: `feat/binary-byte-units`*
 
-The key to retrieve data for Adventure Labs is not available publicly, so you will have to leave that entry empty, and you cannot test Adventure Labs in your development builds.
+Sizes that are counted in 1024s are labelled KiB, MiB, … instead of KB (wrong prefix), MB, ….
 
-### API keys installation
+### Material 3 theme
 
-For c:geo we have a semi-automatic configuration:
-1. Copy `./templates/private.properties` to `./`
-2. Edit `private.properties` with your keys
-3. The `./main/src/main/res/values/keys.xml` is created on the gradle build and filled with the data from `private.properties`
+*Branch: `feat/material3`*
 
-The third point works only if the file `keys.xml` does not exist.
-When changing your API keys, you have to delete the `keys.xml` file.
+The app moves to the Material 3 theme, light and dark. All colours are derived from c:geo's orange
+(#F5981D), which itself stays exact, so the app still looks like c:geo. The toolbar and the status bar stay
+readable in the light theme. The filter and search screens below are changed by the theme only.
 
-If you want to fill the `keys.xml` by hand, copy `./main/templates/keys.xml` to `./main/src/main/res/values/`, then edit the copied `keys.xml`.
-For each key, replace the value starting with `@` and ending with `@` (inclusive) with the key.
-If a key is missing, remove the value and the leading and trailing `@`.
+<img src="docs/fork/filter-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/filter-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/filter-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/filter-fork-dark.jpg" width="180" align="middle">
 
-### Building with gradle
+<img src="docs/fork/search-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/search-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/search-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/search-fork-dark.jpg" width="180" align="middle">
 
-Run `gradlew` from the root directory of the git repository.
-That will install the necessary build framework and display how to build c:geo.
-`gradlew assembleBasicDebug` might be a good start.
-Alternatively you can use "make" in Android Studio ("Build" => "Make Project").
+### Material 3 corrections
 
-To be able to create an installable Android package (APK), you need to create a signing key first.
-In Android Studio go to "Build" => "Generate Signed Bundle & APK", select "APK", and follow the instructions.
-You will create a key storage and a project-specific key.
-Enter path and access information to those in file `cgeo/private.properties`.
+*Branch: `feat/material3-fixes`*
 
-### Testing
+Things the Material 3 theme made worse, put right:
 
-The Test classes can be found in the project test.
-Test classes should be located in the same package as the class under test.
-Every class can be run with `Run '<class name>'` or debugged with `Debug '<class name>'`) as an [Android JUnit Test](https://developer.android.com/training/testing/fundamentals.html).
-To run all tests use the same `Run 'Tests in <package name>'` menu item from the context menu of a package in the test project.
+- Dialog titles are large and medium-weight again; Material 3 made them smaller than the items below them.
+- The header of a long-press menu looks like a title instead of one more item.
+- The bottom navigation bar is 64dp high instead of Material 3's 80dp, which leaves more room on every screen.
 
-For tests to run successfully you need to configure c:geo on the emulator that runs the test with a valid geocaching.com account.
-In order for all tests to be successful the account needs to be a premium member.
+<img src="docs/fork/list-menu-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/list-menu-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/list-menu-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/list-menu-fork-dark.jpg" width="180" align="middle">
 
-Tests may also be launched from the command line.
-Use `gradlew assembleBasicDebug` from the root directory of the git repository.
+### Home: cards
 
-## Deploying the app locally for testing purposes
+*Branch: `feat/home-cards`*
 
-Android Studio needs to be configured for which device(s) c:geo will be deployed to. Use "run" => "run" (2nd entry with this heading).
-You can create several profiles for a physical device attached via USB, as well as virtual devices that are run in an emulator.
-(If the emulator is not installed yet, do so via File => Settings, Appearance & Behaviour => System Settings => Android SDK, tab "SDK Tools", check "Android Emulator", and apply.)
+The home screen is rebuilt from cards:
 
-## License
+- A search field at the top, with the same suggestions as the toolbar search, instead of the magnifier in
+  the toolbar.
+- The quick-launch buttons are tiles with their name under the icon, up to four per row. Upstream shows a
+  row of bare icons whose names appear only when you hold one.
+- Cards for your accounts (avatar, name, finds and status), your position, and storage: stored caches,
+  lists, unsent logs and database size. Upstream shows one line, "1234 caches stored offline".
 
-c:geo is distributed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+<img src="docs/fork/home-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/home-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/home-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/home-fork-dark.jpg" width="180" align="middle">
 
-This product includes software developed by the c:geo team and contributors as well as parts developed elsewhere.
-See the references in main/src/main/res/values/strings_not_translatable.xml for details (or "about: contributors" page in the app).
+### Home: notices
 
-## Contact
+*Branch: `feat/home-notices`*
 
-- Website: https://www.cgeo.org/
-- Support: support@cgeo.org
-- Facebook: https://www.facebook.com/android.geocaching
-- Google Play: https://play.google.com/store/apps/details?id=cgeo.geocaching
-- Live status: https://status.cgeo.org/
+The notices at the top of the home screen (no location permission, not logged in, map and routing updates,
+new messages, server status) are coloured by what they are: red boxes with a warning icon for problems,
+listed first, and blue boxes for information. Each has an arrow that shows it can be tapped and an X that
+dismisses it.
+
+Upstream shows grey boxes with centred text. Tapping one does its action, and postponing it is a long tap
+that nothing hints at.
+
+<img src="docs/fork/home-notice-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/home-notice-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/home-notice-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/home-notice-fork-dark.jpg" width="180" align="middle">
+
+### Home: fits short screens
+
+*Branch: `feat/home-fit-height`*
+
+On a short screen the home screen tightens its spacing first. If that is not enough, the storage card
+shrinks to a single line, and then the search field moves into the toolbar as on other screens. With
+notices or a large font the screen scrolls instead.
+
+### Cache list as cards
+
+*Branch: `feat/list-cards`*
+
+- Every cache is a rounded card, about as dense as the original list.
+- The name sits on its own line. Dragging it sideways scrolls all names in the list together, so long names
+  can be read without opening the cache.
+- The second line holds the configured info items, then favourites as a heart and a number, and the
+  trackable count. Distance and direction line up with the text.
+- Selecting caches: drag sideways from the cache icon, right to select, left to leave selection mode. It
+  replaces the fling on the whole row, which needed a narrow speed and distance and was easy to miss.
+
+<img src="docs/fork/list-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/list-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/list-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/list-fork-dark.jpg" width="180" align="middle">
+
+### Cache details as cards
+
+*Branch: `feat/details-cards`*
+
+The details page is rebuilt from cards:
+
+- A header with the cache icon, the name and the geocode (long tap shares it).
+- Tiles for difficulty and terrain (tap them to switch between numbers and stars), size, and favourites
+  with their percentage.
+- A distance card with the live direction. Tapping it opens the compass, and it holds both navigation
+  buttons, so the title bar keeps only the log button.
+- The details, the attributes and the actions are cards, with rows as close together as before.
+- A new "Last visited" row: the date of your latest found or didn't-find log.
+
+<img src="docs/fork/details-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/details-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/details-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/details-fork-dark.jpg" width="180" align="middle">
+
+### Stored-cache actions behind one button
+
+*Branch: `feat/details-stored-actions`*
+
+In the box that shows where a cache is stored, lists, refresh and delete sit behind one menu button
+whenever more than one of them applies. The "stored … ago" text gets the room, and every row ends in a
+single icon.
+
+<img src="docs/fork/details-lower-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/details-lower-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/details-lower-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/details-lower-fork-dark.jpg" width="180" align="middle">
+
+### Hint and personal note on the details page
+
+*Branch: `feat/details-hint-note`*
+
+The hint is a row of the details page: tap it to decode it, long tap to share it, and a button next to it
+translates it. The personal note is a card at the end of the details page. Both are gone from the
+description page, which keeps the description and the spoiler images.
+
+### Translation
+
+*Branch: `feat/translation`*
+
+- Offline translation is a split button that shows the source language; its other half changes the
+  language. Upstream changes it through a note to tap.
+- The external translator sits next to it, with the translator app's own icon, or a globe for the website.
+  Upstream shows both as rows with the same icon.
+- The hint gets the same two buttons, and every menu uses the same icons in the same order.
+
+<img src="docs/fork/description-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/description-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/description-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/description-fork-dark.jpg" width="180" align="middle">
+
+### Log entries
+
+*Branch: `feat/log-cards`*
+
+Every log shows the author and the log type and date on top, with a short found/DNF marker next to the
+author.
+
+<img src="docs/fork/logbook-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/logbook-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/logbook-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/logbook-fork-dark.jpg" width="180" align="middle">
+
+### Map popups
+
+*Branch: `feat/map-popups`*
+
+The cache popup on the map:
+
+- A thinner header with the cache name; the geocode is the first row.
+- Distance and direction in the top right corner. Tap them to navigate, long tap for the second navigation
+  app.
+- A shorter toolbar: "set as target" and the choice of navigation apps; the rest is in the overflow menu.
+- A compact stored row: "Stored ~7 h ago", "Stored + N lists" and "Matches N filters"; the list and filter
+  counts open a chooser.
+- A lower "More details" button.
+
+The waypoint popup gets the same distance corner and toolbar.
+
+<img src="docs/fork/map-popup-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/map-popup-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/map-popup-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/map-popup-fork-dark.jpg" width="180" align="middle">
+
+<img src="docs/fork/waypoint-popup-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/waypoint-popup-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/waypoint-popup-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/waypoint-popup-fork-dark.jpg" width="180" align="middle">
+
+### Hint in the map popup
+
+*Branch: `feat/popup-hint`*
+
+A hint button in the cache popup shows the hint as a row of the popup. For a cache that is only known from
+the live map, the cache details are loaded first.
+
+<img src="docs/fork/map-popup-hint-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/map-popup-hint-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/map-popup-hint-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/map-popup-hint-fork-dark.jpg" width="180" align="middle">
+
+### Popups stay open on "set as target"
+
+*Branch: `feat/popup-stay-open`*
+
+The cache and waypoint popups stay open after "set as target", which is usually followed by choosing a
+navigation app.
+
+### Update notice for fork nightlies
+
+*Branch: `feat/fork-update-check`*
+
+c:geo's own update check never reports fork nightlies. Once an hour the public nightly asks GitHub whether a
+newer nightly of the fork has been published. If so, a blue notice on the home screen offers it: tap it to
+open the release page, or dismiss it to hide that nightly until the next one.
+
+Only the public nightly checks. Builds with a Google Maps key of their own never do, so a build you made
+yourself is not asked to replace itself with the public build without Google Maps.
+
+### Project-GC
+
+*Branch: `feat/pgc-api`*
+
+A new service in the settings, right after the geocaching.com services, that connects c:geo to
+[Project-GC](https://project-gc.com)'s API. This first step is the service itself: the connection and a test
+of it; features that use the API come later.
+
+- It needs geocaching.com: Project-GC uses the same account. c:geo learns the numeric geocaching.com user ID
+  when it logs in, so it never has to be typed.
+- You enter only your Project-GC access token. It is on
+  [project-gc.com/User/Settings](https://project-gc.com/User/Settings), with two buttons next to it: the copy
+  button copies it, for pasting into c:geo, and the eye button shows it together with a QR code that c:geo
+  can scan (on phones with Google Play services).
+- "Test the connection" shows who you are connected as, and whether you have Project-GC Plus, which most of
+  the API needs. The membership is checked again at every app start.
+
+The public nightly is built without the Project-GC app key, so there the service shows as not available. To
+use it, build the fork yourself with an app key from Project-GC in `private.properties` (`pgc.app.id`,
+`pgc.app.secret`), the same way as the Google Maps key above.
