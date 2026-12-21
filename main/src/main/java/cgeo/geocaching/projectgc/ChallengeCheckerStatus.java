@@ -110,7 +110,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
     }
 
     /** whether c:geo may ask Project-GC: the service is set up, the user has Plus, and the feature is on */
-    static boolean canAsk() {
+    public static boolean canAsk() {
         return Settings.isPgcChallengeCheckers() && ProjectGcApi.isActive() && Settings.isPgcPlus();
     }
 
@@ -152,7 +152,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
 
     /** whether a status can still come for a challenge cache without one: c:geo may ask, and the cache is first in line now */
     public static boolean queueFirst(@NonNull final String geocode) {
-        if (STATUSES.containsKey(geocode) || !canAsk()) {
+        if (STATUSES.containsKey(geocode) || !canAsk() || ChallengeCheckerRun.isRunning(geocode)) {
             return false;
         }
         ChallengeCheckerQueue.toFront(geocode);
@@ -164,7 +164,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
      * show it as queued, and asks Project-GC again, first in line. Nothing if c:geo cannot ask.
      */
     public static void refresh(@NonNull final String geocode) {
-        if (!showsRow(geocode) || !canAsk()) {
+        if (!showsRow(geocode) || !canAsk() || ChallengeCheckerRun.isRunning(geocode)) {
             return;
         }
         AndroidRxUtils.computationScheduler.scheduleDirect(() -> {
@@ -173,6 +173,14 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
             ChallengeCheckerQueue.toFront(geocode);
             GeocacheChangedBroadcastReceiver.sendBroadcast(geocode);
         });
+    }
+
+    /** fork-only, see branch feat/pgc-challenge-checker-run: stores the result of a run from c:geo, run now */
+    static void storeRun(@NonNull final String geocode, final boolean qualifies) {
+        final Status status = qualifies ? Status.QUALIFIES : Status.NOT_QUALIFIED;
+        final String lastRun = LocalDateTime.now(ZoneOffset.UTC).format(LAST_RUN_FORMAT);
+        STATUSES.put(geocode, new Known(status, parseLastRun(lastRun)));
+        replaceAll(TYPE, geocode, status.code, 0, System.currentTimeMillis(), 0, lastRun, "", "", "");
     }
 
     /** stores Project-GC's answer for one challenge cache */

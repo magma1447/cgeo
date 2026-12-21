@@ -1230,6 +1230,15 @@
     <!-- the age of the newest checker run, e.g. "~3d ago", shown after the status icon -->
     <string name="pgc_challenge_age">~%s ago</string>
     <string name="pgc_challenge_status_paused">Project-GC rate limit</string>
+    <!-- fork-only, see branch feat/pgc-challenge-checker-run; English only -->
+    <string name="pgc_challenge_run">Run checker</string>
+    <string name="pgc_challenge_checking">Checking…</string>
+    <string name="pgc_challenge_run_no_checker">Project-GC has no challenge checker for this cache.</string>
+    <string name="pgc_challenge_run_busy">Another of your challenge checkers is running on Project-GC. Try again when it has finished.</string>
+    <string name="pgc_challenge_run_rate_limited">Project-GC\'s limit for running checkers is reached. Try again in %s.</string>
+    <string name="pgc_challenge_run_failed">The challenge checker failed on Project-GC: it took too long, or its script has an error.</string>
+    <string name="pgc_challenge_run_refused">Project-GC did not run the challenge checker: %s</string>
+    <string name="pgc_challenge_run_no_answer">Project-GC did not answer. Try again later.</string>
     <string name="pgc_challenge_status_rate_limited">Project-GC rate limit: challenge statuses resume in %d s</string>
     <string name="settings_pgc_challenge_checkers_summary">Needs a list of challenges from Project-GC, which c:geo fetches once every 24 hours.</string>
     <string name="init_friend_logs_wanted">Load friends\' logs</string>
