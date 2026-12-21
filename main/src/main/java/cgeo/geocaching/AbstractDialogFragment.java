@@ -10,6 +10,7 @@ import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.Units;
 import cgeo.geocaching.log.LoggingUI;
 import cgeo.geocaching.models.Geocache;
+import cgeo.geocaching.projectgc.ChallengeCheckerRow;
 import cgeo.geocaching.sensors.GeoData;
 import cgeo.geocaching.sensors.GeoDirHandler;
 import cgeo.geocaching.settings.Settings;
@@ -192,6 +193,7 @@ public abstract class AbstractDialogFragment extends Fragment implements CacheMe
         if (coordinateSwitcher != null) {
             coordinateSwitcher.setOnPositionChangedListener(position -> coordinateFormatPosition = position);
         }
+        ChallengeCheckerRow.add(details, cache); // fork-only, see branch feat/pgc-challenge-checker-status
 
         // Latest logs
         details.addLatestLogs(cache);

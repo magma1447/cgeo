@@ -70,4 +70,7 @@
     <dimen name="emoji_picker_title_height">56dp</dimen>
 
     <dimen name="cacheList_distanceColumn">64dp</dimen>
+
+    <!-- fork-only, see branch feat/pgc-challenge-checker-status: between the badge and the text of the popup's Challenge row -->
+    <dimen name="pgc_challenge_badge_gap">6dp</dimen>
 </resources>

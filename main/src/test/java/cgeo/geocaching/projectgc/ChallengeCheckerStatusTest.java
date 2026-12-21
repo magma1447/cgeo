@@ -2,6 +2,7 @@ package cgeo.geocaching.projectgc;
 
 import cgeo.geocaching.connector.gc.GCUtils;
 import cgeo.geocaching.projectgc.ChallengeCheckerStatus.Status;
+import cgeo.geocaching.utils.Formatter;
 import cgeo.geocaching.utils.JsonUtils;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -29,6 +30,27 @@ public class ChallengeCheckerStatusTest {
     public void latestRun() throws Exception {
         assertThat(ChallengeCheckerStatus.latestRun(json("[]"))).isEmpty();
         assertThat(ChallengeCheckerStatus.latestRun(json("[{\"lastRun\":\"2026-11-30 23:59:59\"},{\"lastRun\":\"2026-12-01 10:00:00\"},{}]"))).isEqualTo("2026-12-01 10:00:00");
+    }
+
+    @Test
+    public void parseLastRun() {
+        // Project-GC's servers run in UTC
+        assertThat(ChallengeCheckerStatus.parseLastRun("2026-12-01 10:00:00")).isEqualTo(1796119200000L);
+        assertThat(ChallengeCheckerStatus.parseLastRun("")).isZero();
+        assertThat(ChallengeCheckerStatus.parseLastRun(null)).isZero();
+        assertThat(ChallengeCheckerStatus.parseLastRun("yesterday")).isZero();
+    }
+
+    @Test
+    public void ageCompact() {
+        final long now = System.currentTimeMillis();
+        final long minute = 60_000L;
+        assertThat(Formatter.formatAgeCompact(now - 45 * minute)).isEqualTo("45min");
+        assertThat(Formatter.formatAgeCompact(now - 30 * 60 * minute)).isEqualTo("30h");
+        assertThat(Formatter.formatAgeCompact(now - 3 * 24 * 60 * minute)).isEqualTo("3d");
+        assertThat(Formatter.formatAgeCompact(now - 150L * 24 * 60 * minute)).isEqualTo("4mo"); // whole months
+        assertThat(Formatter.formatAgeCompact(now - 400L * 24 * 60 * minute)).isEqualTo("1y");
+        assertThat(Formatter.formatAgeCompact(now + 5 * minute)).isEqualTo("0min");
     }
 
     @Test

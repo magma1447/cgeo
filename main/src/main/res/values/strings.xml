@@ -1221,6 +1221,13 @@
     <!-- fork-only, see branch feat/pgc-challenge-checker-status; English only -->
     <string name="settings_pgc_features">Features</string>
     <string name="settings_pgc_challenge_status_on_map">Challenge checker status on maps</string>
+    <string name="pgc_challenge">Challenge</string>
+    <string name="pgc_challenge_qualified">Qualified</string>
+    <string name="pgc_challenge_not_qualified">Not qualified</string>
+    <string name="pgc_challenge_unknown">Unknown</string>
+    <string name="pgc_challenge_queued">Queued</string>
+    <!-- status, then the age of the newest checker run, e.g. "Qualified · ~3d ago" -->
+    <string name="pgc_challenge_with_age">%1$s · ~%2$s ago</string>
     <string name="pgc_challenge_status_paused">Project-GC rate limit</string>
     <string name="pgc_challenge_status_rate_limited">Project-GC rate limit: challenge statuses resume in %d s</string>
     <string name="settings_pgc_challenge_status_on_map_summary">Needs a list of challenges from Project-GC, which c:geo fetches once every 24 hours.</string>

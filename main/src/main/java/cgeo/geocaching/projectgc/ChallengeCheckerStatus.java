@@ -3,6 +3,7 @@ package cgeo.geocaching.projectgc;
 import cgeo.geocaching.R;
 import cgeo.geocaching.enumerations.CacheListType;
 import cgeo.geocaching.models.Geocache;
+import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.utils.AndroidRxUtils;
@@ -15,7 +16,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Collection;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -58,7 +64,21 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
         }
     }
 
-    private static final Map<String, Status> STATUSES = new ConcurrentHashMap<>();
+    /** a stored status, with when its newest checker run was (ms, 0 if unknown) */
+    public static final class Known {
+        @NonNull public final Status status;
+        public final long lastRun;
+
+        Known(@NonNull final Status status, final long lastRun) {
+            this.status = status;
+            this.lastRun = lastRun;
+        }
+    }
+
+    /** Project-GC's lastRun format; its servers run in UTC */
+    private static final DateTimeFormatter LAST_RUN_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.ROOT);
+
+    private static final Map<String, Known> STATUSES = new ConcurrentHashMap<>();
     private static final AtomicBoolean LOADED = new AtomicBoolean(false);
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
 
@@ -75,7 +95,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
             for (final DataStore.DBExtension row : getAll(TYPE, null)) {
                 final Status status = Status.ofCode(row.getLong1());
                 if (status != null) {
-                    STATUSES.put(row.getKey(), status);
+                    STATUSES.put(row.getKey(), new Known(status, parseLastRun(row.getString1())));
                 }
             }
             LOADED.set(true);
@@ -106,9 +126,9 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
             return null;
         }
         final String geocode = cache.getGeocode();
-        final Status status = STATUSES.get(geocode);
-        if (status != null) {
-            return status.markerId;
+        final Known known = STATUSES.get(geocode);
+        if (known != null) {
+            return known.status.markerId;
         }
         if (ChallengeList.isChallenge(geocode) && canAsk()) {
             ChallengeCheckerQueue.add(geocode);
@@ -118,21 +138,49 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
 
     /** the stored status, null if c:geo has none */
     @Nullable
-    public static Status get(@NonNull final String geocode) {
+    public static Known get(@NonNull final String geocode) {
         return STATUSES.get(geocode);
+    }
+
+    /**
+     * Whether the cache gets a challenge checker row in its popup: the feature is on, the service is set up, and
+     * Project-GC lists the cache as a challenge (or c:geo has a status for it).
+     */
+    public static boolean showsRow(@NonNull final String geocode) {
+        return LOADED.get() && Settings.isPgcChallengeStatusOnMap() && ProjectGcApi.isActive() && (STATUSES.containsKey(geocode) || ChallengeList.isChallenge(geocode));
+    }
+
+    /** whether a status can still come for a challenge cache without one: c:geo may ask, and the cache is first in line now */
+    public static boolean queueFirst(@NonNull final String geocode) {
+        if (STATUSES.containsKey(geocode) || !canAsk()) {
+            return false;
+        }
+        ChallengeCheckerQueue.toFront(geocode);
+        return true;
+    }
+
+    /**
+     * c:geo's refresh of one cache (popup, details screen): forgets the stored status, so that the map and the popup
+     * show it as queued, and asks Project-GC again, first in line. Nothing if c:geo cannot ask.
+     */
+    public static void refresh(@NonNull final String geocode) {
+        if (!showsRow(geocode) || !canAsk()) {
+            return;
+        }
+        AndroidRxUtils.computationScheduler.scheduleDirect(() -> {
+            STATUSES.remove(geocode);
+            removeAll(TYPE, geocode);
+            ChallengeCheckerQueue.toFront(geocode);
+            GeocacheChangedBroadcastReceiver.sendBroadcast(geocode);
+        });
     }
 
     /** stores Project-GC's answer for one challenge cache */
     static void store(@NonNull final String geocode, @NonNull final JsonNode cachedAnswerData) {
         final Status status = statusOf(cachedAnswerData);
-        STATUSES.put(geocode, status);
-        replaceAll(TYPE, geocode, status.code, 0, System.currentTimeMillis(), 0, latestRun(cachedAnswerData), "", "", "");
-    }
-
-    /** forgets a stored status, so that the cache is asked again (the refresh action) */
-    public static void forget(@NonNull final String geocode) {
-        STATUSES.remove(geocode);
-        removeAll(TYPE, geocode);
+        final String lastRun = latestRun(cachedAnswerData);
+        STATUSES.put(geocode, new Known(status, parseLastRun(lastRun)));
+        replaceAll(TYPE, geocode, status.code, 0, System.currentTimeMillis(), 0, lastRun, "", "", "");
     }
 
     /** called by DataStore.removeCaches, inside its transaction: the status goes with the cache */
@@ -158,6 +206,19 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
             result = Status.NOT_QUALIFIED;
         }
         return result;
+    }
+
+    /** a lastRun of Project-GC ("2026-12-01 10:00:00", UTC) in ms, 0 if empty or unreadable */
+    @VisibleForTesting
+    static long parseLastRun(@Nullable final String lastRun) {
+        if (lastRun == null || lastRun.isEmpty()) {
+            return 0;
+        }
+        try {
+            return LocalDateTime.parse(lastRun, LAST_RUN_FORMAT).toInstant(ZoneOffset.UTC).toEpochMilli();
+        } catch (DateTimeParseException e) {
+            return 0;
+        }
     }
 
     /** the latest lastRun of a /cached answer's data, empty if none */

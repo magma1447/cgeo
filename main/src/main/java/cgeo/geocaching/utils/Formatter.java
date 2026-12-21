@@ -409,21 +409,24 @@ public final class Formatter {
         if (updatedTimeMillis == 0L) {
             return LocalizationUtils.getString(R.string.cache_offline_stored_ago, "");
         }
-        final long minutes = Math.max(0, (System.currentTimeMillis() - updatedTimeMillis) / MINUTE_IN_MILLIS);
+        return LocalizationUtils.getString(R.string.cache_offline_stored_ago_short, formatAgeCompact(updatedTimeMillis));
+    }
+
+    /** the time since a moment, compact, e.g. "45min", "4h", "12d", "3mo", "2y" (used as "~%s ago") */
+    @NonNull
+    public static String formatAgeCompact(final long timeMillis) {
+        final long minutes = Math.max(0, (System.currentTimeMillis() - timeMillis) / MINUTE_IN_MILLIS);
         final long days = minutes / MINUTES_PER_DAY;
-        final String age;
         if (minutes < 60) {
-            age = minutes + "min";
+            return minutes + "min";
         } else if (days < 2) {
-            age = (minutes / 60) + "h";
+            return (minutes / 60) + "h";
         } else if (days < DAYS_PER_MONTH) {
-            age = days + "d";
+            return days + "d";
         } else if (days < 365) {
-            age = (int) (days / DAYS_PER_MONTH) + "mo";
-        } else {
-            age = (days / 365) + "y";
+            return (int) (days / DAYS_PER_MONTH) + "mo";
         }
-        return LocalizationUtils.getString(R.string.cache_offline_stored_ago_short, age);
+        return (days / 365) + "y";
     }
 
     /**

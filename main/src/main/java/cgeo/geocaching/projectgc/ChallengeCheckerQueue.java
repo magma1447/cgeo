@@ -34,6 +34,8 @@ public final class ChallengeCheckerQueue {
     private static final AtomicBoolean RUNNING = new AtomicBoolean(false);
     /** when a rate-limit pause ends, in ms; 0 while there is none */
     private static final MutableLiveData<Long> PAUSED_UNTIL = new MutableLiveData<>(0L);
+    /** the geocode being asked right now, guarded by QUEUE */
+    private static String inFlight;
 
     private ChallengeCheckerQueue() {
         // utility class
@@ -42,12 +44,27 @@ public final class ChallengeCheckerQueue {
     /** queues a challenge cache, first in line; nothing if it was queued before in this app run */
     static void add(@NonNull final String geocode) {
         if (SEEN.add(geocode)) {
-            QUEUE.addFirst(geocode);
-            if (RUNNING.compareAndSet(false, true)) {
-                final Thread worker = new Thread(ChallengeCheckerQueue::work, "pgc-challenge-checker-queue");
-                worker.setDaemon(true);
-                worker.start();
+            toFront(geocode);
+        }
+    }
+
+    /**
+     * Puts a cache first in line, also one asked before in this app run (popup, refresh); nothing while it is being
+     * asked. Later, running a checker from c:geo has to take its cache out of the queue instead.
+     */
+    static void toFront(@NonNull final String geocode) {
+        SEEN.add(geocode);
+        synchronized (QUEUE) {
+            if (geocode.equals(inFlight)) {
+                return;
             }
+            QUEUE.remove(geocode);
+            QUEUE.addFirst(geocode);
+        }
+        if (RUNNING.compareAndSet(false, true)) {
+            final Thread worker = new Thread(ChallengeCheckerQueue::work, "pgc-challenge-checker-queue");
+            worker.setDaemon(true);
+            worker.start();
         }
     }
 
@@ -57,22 +74,24 @@ public final class ChallengeCheckerQueue {
         return PAUSED_UNTIL;
     }
 
-    /** lets a refreshed geocode be queued again */
-    public static void allowAgain(@NonNull final String geocode) {
-        SEEN.remove(geocode);
-    }
 
     private static void work() {
         while (true) {
             final String geocode;
             try {
                 geocode = QUEUE.takeFirst();
+                synchronized (QUEUE) {
+                    inFlight = geocode;
+                }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 RUNNING.set(false);
                 return;
             }
             final long pauseSeconds = ask(geocode);
+            synchronized (QUEUE) {
+                inFlight = null;
+            }
             if (pauseSeconds > 0) {
                 try {
                     Thread.sleep(TimeUnit.SECONDS.toMillis(pauseSeconds));
@@ -100,7 +119,10 @@ public final class ChallengeCheckerQueue {
                 return 0;
             }
             if (result.code == 429) {
-                QUEUE.addFirst(geocode);
+                synchronized (QUEUE) {
+                    QUEUE.remove(geocode);
+                    QUEUE.addFirst(geocode);
+                }
                 final long pause = Math.min(MAX_PAUSE_SECONDS, Math.max(1, result.waitForSeconds()));
                 PAUSED_UNTIL.postValue(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(pause));
                 return pause;
@@ -115,7 +137,11 @@ public final class ChallengeCheckerQueue {
             return 0;
         } catch (RuntimeException e) {
             Log.w("Project-GC: challenge checker status of " + geocode + " failed, retrying later", e);
-            QUEUE.addLast(geocode);
+            synchronized (QUEUE) {
+                if (!QUEUE.contains(geocode)) {
+                    QUEUE.addLast(geocode);
+                }
+            }
             return RETRY_AFTER_ERROR_SECONDS;
         }
     }

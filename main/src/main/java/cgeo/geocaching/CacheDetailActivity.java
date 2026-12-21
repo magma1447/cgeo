@@ -61,6 +61,7 @@ import cgeo.geocaching.network.HtmlImage;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.permission.PermissionAction;
 import cgeo.geocaching.permission.PermissionContext;
+import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
 import cgeo.geocaching.sensors.GeoData;
 import cgeo.geocaching.sensors.GeoDirHandler;
 import cgeo.geocaching.sensors.LocationDataProvider;
@@ -1213,6 +1214,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         refreshCacheHandler.showProgress();
 
         cache.refresh(refreshCacheHandler, AndroidRxUtils.refreshScheduler);
+        ChallengeCheckerStatus.refresh(cache.getGeocode()); // fork-only, see branch feat/pgc-challenge-checker-status
     }
 
     /**

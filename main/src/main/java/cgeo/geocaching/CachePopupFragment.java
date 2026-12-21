@@ -9,6 +9,7 @@ import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.network.Network;
+import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
 import cgeo.geocaching.service.CacheDownloaderService;
 import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
 import cgeo.geocaching.settings.Settings;
@@ -399,6 +400,7 @@ public class CachePopupFragment extends AbstractDialogFragmentWithProximityNotif
                 return;
             }
             CacheDownloaderService.refreshCache(getActivity(), cache.getGeocode(), true, () -> updateStoreRefreshButtons(false));
+            ChallengeCheckerStatus.refresh(cache.getGeocode()); // fork-only, see branch feat/pgc-challenge-checker-status
         }
     }
 
