@@ -42,6 +42,7 @@ Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to off
   - [Popups stay open on "set as target"](#popups-stay-open-on-set-as-target)
   - [Update notice for fork nightlies](#update-notice-for-fork-nightlies)
   - [Project-GC](#project-gc)
+  - [Challenge checker status on maps](#challenge-checker-status-on-maps)
 
 ## How the fork is organised
 
@@ -320,3 +321,19 @@ of it; features that use the API come later.
 The public nightly is built without the Project-GC app key, so there the service shows as not available. To
 use it, build the fork yourself with an app key from Project-GC in `private.properties` (`pgc.app.id`,
 `pgc.app.secret`), the same way as the Google Maps key above.
+
+### Challenge checker status on maps
+
+*Branch: `feat/pgc-challenge-checker-status`*
+
+With the Project-GC service set up and Project-GC Plus, challenge caches on the map show your challenge
+checker status in the bottom left corner of their marker, as on Project-GC's own map: a green check if you
+qualify, a red bar if you don't, and a blue question mark if there is no result (no checker, or you have not
+run it). There, the status takes the place of the personal note marker.
+
+- c:geo fetches Project-GC's list of challenge caches once every 24 hours, and asks for your status of each
+  challenge cache the map shows, the newest first.
+- If Project-GC's rate limit is reached, c:geo waits as long as Project-GC asks, and says so in a short
+  message.
+- The status is kept with the cache, and goes when c:geo removes the cache.
+- "Challenge checker status on maps" in the Project-GC settings turns it off.
