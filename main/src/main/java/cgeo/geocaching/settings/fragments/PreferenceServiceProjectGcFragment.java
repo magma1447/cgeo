@@ -76,9 +76,9 @@ public class PreferenceServiceProjectGcFragment extends PreferenceFragmentCompat
         }
 
         // fork-only, see branch feat/pgc-challenge-checker-status: turned on, fetch the challenge list if missing or old
-        final Preference challengeStatus = findPreference(getString(R.string.pref_pgc_challenge_status_on_map));
-        if (challengeStatus != null) {
-            challengeStatus.setOnPreferenceChangeListener((preference, newValue) -> {
+        final Preference challengeCheckers = findPreference(getString(R.string.pref_pgc_challenge_checkers));
+        if (challengeCheckers != null) {
+            challengeCheckers.setOnPreferenceChangeListener((preference, newValue) -> {
                 if (Boolean.TRUE.equals(newValue)) {
                     // posted: the new value is stored only after this listener returns
                     new Handler(Looper.getMainLooper()).post(ChallengeCheckerStatus::refreshListInBackground);

@@ -38,9 +38,9 @@
         app:iconSpaceReserved="false">
         <CheckBoxPreference
             android:defaultValue="true"
-            android:key="@string/pref_pgc_challenge_status_on_map"
-            android:title="@string/settings_pgc_challenge_status_on_map"
-            android:summary="@string/settings_pgc_challenge_status_on_map_summary"
+            android:key="@string/pref_pgc_challenge_checkers"
+            android:title="@string/settings_pgc_challenge_checkers"
+            android:summary="@string/settings_pgc_challenge_checkers_summary"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
