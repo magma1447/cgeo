@@ -44,6 +44,7 @@ Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to off
   - [Project-GC](#project-gc)
   - [Challenge checker status](#challenge-checker-status)
   - [Running challenge checkers](#running-challenge-checkers)
+  - [Project-GC metadata](#project-gc-metadata)
 
 ## How the fork is organised
 
@@ -354,3 +355,16 @@ example because the cache has no checker or another of your checkers is running,
 Tapping "Run checker" → while the run goes on, in the light and the dark theme:
 
 <img src="docs/fork/run-popup-fork.jpg" width="180" align="middle"> → <img src="docs/fork/run-popup-checking-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/run-popup-fork-dark.jpg" width="180" align="middle"> → <img src="docs/fork/run-popup-checking-fork-dark.jpg" width="180" align="middle">
+
+### Project-GC metadata
+
+*Branch: `feat/pgc-metadata`*
+
+With Project-GC Plus, the details screen of a cache shows Project-GC's location, elevation and Wilson score:
+
+- Location: geocaching.com's region is struck through, and Project-GC's region and county follow below it.
+- The elevation follows the coordinates, in metres above sea level ("87 masl").
+- The favorites card adds the Wilson score of the favorite points ("21% · 18W", as on Project-GC's live map).
+
+c:geo asks Project-GC when you open the details screen of a cache, keeps the answer with the cache, and asks
+again when you refresh the cache. "Project-GC metadata" in the Project-GC service settings turns it off.
