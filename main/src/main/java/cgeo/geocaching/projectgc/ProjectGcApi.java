@@ -39,6 +39,7 @@ public final class ProjectGcApi {
     private static final String HOST = "https://project-gc.com";
     static final String PATH_USER = "/api/v1/user";
     static final String PATH_PGC_PLUS = "/api/v1/test/pgc-plus";
+    static final String PATH_CHALLENGES = "/api/v1/challenges";
     /** where users find their user ID, access token and its QR code */
     public static final String SETTINGS_URL = "https://project-gc.com/User/Settings";
 
@@ -64,6 +65,11 @@ public final class ProjectGcApi {
         @NonNull
         public JsonNode data() {
             return json == null ? JsonUtils.mapper.missingNode() : json.path("data");
+        }
+
+        /** how long the server asks to wait before the next request (rateLimit.waitFor), 0 if it does not */
+        public long waitForSeconds() {
+            return json == null ? 0 : Math.max(0, json.path("rateLimit").path("waitFor").asLong(0));
         }
 
         /** the server's message (e.g. "Invalid signature."), or the HTTP status if it sent none */
@@ -99,6 +105,23 @@ public final class ProjectGcApi {
     @NonNull
     public static Single<Result> pgcPlus() {
         return get(PATH_PGC_PLUS);
+    }
+
+    /** fork-only, see branch feat/pgc-challenge-checker-status: every challenge cache, as data[].geocacheId and .gccode */
+    @NonNull
+    public static Single<Result> challenges() {
+        return get(PATH_CHALLENGES);
+    }
+
+    /** the user's cached checker results for one challenge cache: data[] of tagId, lastRun, status (true = qualifies) */
+    @NonNull
+    public static Single<Result> challengeCheckerCached(@NonNull final String geocode) {
+        return get(challengeCheckerCachedPath(geocode, Settings.getGCUserId()));
+    }
+
+    @NonNull
+    static String challengeCheckerCachedPath(@NonNull final String geocode, final long userId) {
+        return "/api/v1/challenge-checker/gccode:" + geocode + "/prcode:" + userId + "/cached";
     }
 
     /** stores the Plus membership from a /test/pgc-plus answer; other answers than 200 and 403 change nothing */

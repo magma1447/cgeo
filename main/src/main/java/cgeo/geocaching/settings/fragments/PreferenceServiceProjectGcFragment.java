@@ -2,6 +2,7 @@ package cgeo.geocaching.settings.fragments;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.gc.GCLogin;
+import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
 import cgeo.geocaching.projectgc.ProjectGcApi;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.ui.ViewUtils;
@@ -12,6 +13,8 @@ import cgeo.geocaching.utils.ShareUtils;
 
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.InputType;
 import android.widget.EditText;
 
@@ -70,6 +73,18 @@ public class PreferenceServiceProjectGcFragment extends PreferenceFragmentCompat
                 editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
             });
             token.setSummaryProvider(preference -> tokenSummary(((EditTextPreference) preference).getText()));
+        }
+
+        // fork-only, see branch feat/pgc-challenge-checker-status: turned on, fetch the challenge list if missing or old
+        final Preference challengeStatus = findPreference(getString(R.string.pref_pgc_challenge_status_on_map));
+        if (challengeStatus != null) {
+            challengeStatus.setOnPreferenceChangeListener((preference, newValue) -> {
+                if (Boolean.TRUE.equals(newValue)) {
+                    // posted: the new value is stored only after this listener returns
+                    new Handler(Looper.getMainLooper()).post(ChallengeCheckerStatus::refreshListInBackground);
+                }
+                return true;
+            });
         }
 
         PreferenceUtils.setOnPreferenceClickListener(findPreference(getString(R.string.pref_fakekey_pgc_test)), preference -> {
@@ -237,6 +252,8 @@ public class PreferenceServiceProjectGcFragment extends PreferenceFragmentCompat
         ProjectGcApi.storeMembership(plus);
         final String name = user.data().path("name").asText("?");
         if (plus.code == 200) {
+            // fork-only, see branch feat/pgc-challenge-checker-status: the challenge list, if missing or old
+            ChallengeCheckerStatus.refreshListInBackground();
             final String expires = user.data().path("pgcMembershipExpiresAt").asText("");
             return expires.length() >= 10
                     ? getString(R.string.settings_pgc_test_ok_plus, name, expires.substring(0, 10))

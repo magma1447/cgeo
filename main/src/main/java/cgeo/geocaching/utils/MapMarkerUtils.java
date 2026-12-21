@@ -17,6 +17,7 @@ import cgeo.geocaching.models.INamedGeoCoordinate;
 import cgeo.geocaching.models.Waypoint;
 import cgeo.geocaching.models.geoitem.GeoIcon;
 import cgeo.geocaching.models.geoitem.GeoPrimitive;
+import cgeo.geocaching.projectgc.ChallengeCheckerStatus;
 import cgeo.geocaching.service.CacheDownloaderService;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
@@ -137,6 +138,7 @@ public final class MapMarkerUtils {
                 .append(Settings.isDTMarkerEnabled() ? cache.getTerrain() : false)
                 .append(Settings.isDTMarkerEnabled() ? cache.getDifficulty() : false)
                 .append(CacheDownloaderService.isDownloadPending(cache))
+                .append(ChallengeCheckerStatus.getMarkerId(cache, cacheListType)) // fork-only, see branch feat/pgc-challenge-checker-status
                 .append(applyScaling)
                 .toHashCode();
 
@@ -237,8 +239,11 @@ public final class MapMarkerUtils {
         } else if (cache.hasFinalDefined() && !cache.hasUserModifiedCoords()) {
             insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_hasfinal, Gravity.BOTTOM | Gravity.RIGHT, getCacheScalingFactor(applyScaling)));
         }
-        // bottom-left: personal note
-        if (cache.getPersonalNote() != null) {
+        // bottom-left: challenge checker status (fork-only, see branch feat/pgc-challenge-checker-status), else personal note
+        final Integer challengeMarkerId = ChallengeCheckerStatus.getMarkerId(cache, cacheListType);
+        if (challengeMarkerId != null) {
+            insetsBuilder.withInset(new InsetBuilder(challengeMarkerId, Gravity.BOTTOM | Gravity.LEFT, getCacheScalingFactor(applyScaling)));
+        } else if (cache.getPersonalNote() != null) {
             insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_personalnote, Gravity.BOTTOM | Gravity.LEFT, getCacheScalingFactor(applyScaling)));
         }
         //checkStep(hash, id, "4");
