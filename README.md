@@ -298,9 +298,6 @@ c:geo's own update check never reports fork nightlies. Once an hour the public n
 newer nightly of the fork has been published. If so, a blue notice on the home screen offers it: tap it to
 open the release page, or dismiss it to hide that nightly until the next one.
 
-Only the public nightly checks. Builds with a Google Maps key of their own never do, so a build you made
-yourself is not asked to replace itself with the public build without Google Maps.
-
 ### Project-GC
 
 *Branch: `feat/pgc-api`*
@@ -318,9 +315,7 @@ of it; features that use the API come later.
 - "Test the connection" shows who you are connected as, and whether you have Project-GC Plus, which most of
   the API needs. The membership is checked again at every app start.
 
-The public nightly is built without the Project-GC app key, so there the service shows as not available. To
-use it, build the fork yourself with an app key from Project-GC in `private.properties` (`pgc.app.id`,
-`pgc.app.secret`), the same way as the Google Maps key above.
+The Project-GC service is not available in the nightly builds yet.
 
 ### Challenge checker status on maps
 
@@ -335,5 +330,8 @@ run it). There, the status takes the place of the personal note marker.
   challenge cache the map shows, the newest first.
 - If Project-GC's rate limit is reached, c:geo waits as long as Project-GC asks. Meanwhile the map shows a
   warning icon in Project-GC's colours, below c:geo's own status icon; tap it to see how long the wait is.
-- The status is kept with the cache, and goes when c:geo removes the cache.
-- "Challenge checker status on maps" in the Project-GC settings turns it off.
+- The cache's popup on the map has a "Challenge" row below the coordinates: "Qualified", "Not qualified" or
+  "Unknown", with how long ago the checker last ran, or "Queued" while c:geo waits for Project-GC.
+- The status is kept with the cache, and goes when c:geo removes the cache. Refreshing the cache (in its
+  popup or on its details screen) asks Project-GC again.
+- "Challenge checker status on maps" in the Project-GC service settings turns it off.
