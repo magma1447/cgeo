@@ -798,9 +798,9 @@ public class Settings {
         putBoolean(R.string.pref_pgc_plus, plus);
     }
 
-    /** fork-only, see branch feat/pgc-challenge-checker-status */
-    public static boolean isPgcChallengeStatusOnMap() {
-        return getBoolean(R.string.pref_pgc_challenge_status_on_map, true);
+    /** fork-only, see branch feat/pgc-challenge-checker-status: everything about challenge checkers (map badges, rows) */
+    public static boolean isPgcChallengeCheckers() {
+        return getBoolean(R.string.pref_pgc_challenge_checkers, true);
     }
 
     /** when the list of challenge caches was last fetched from Project-GC, 0 if never */

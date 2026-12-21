@@ -111,7 +111,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
 
     /** whether c:geo may ask Project-GC: the service is set up, the user has Plus, and the feature is on */
     static boolean canAsk() {
-        return Settings.isPgcChallengeStatusOnMap() && ProjectGcApi.isActive() && Settings.isPgcPlus();
+        return Settings.isPgcChallengeCheckers() && ProjectGcApi.isActive() && Settings.isPgcPlus();
     }
 
     /**
@@ -122,7 +122,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
     @Nullable
     @DrawableRes
     public static Integer getMarkerId(@NonNull final Geocache cache, @Nullable final CacheListType cacheListType) {
-        if ((cacheListType != null && cacheListType != CacheListType.MAP) || !LOADED.get() || !Settings.isPgcChallengeStatusOnMap() || !ProjectGcApi.isActive()) {
+        if ((cacheListType != null && cacheListType != CacheListType.MAP) || !LOADED.get() || !Settings.isPgcChallengeCheckers() || !ProjectGcApi.isActive()) {
             return null;
         }
         final String geocode = cache.getGeocode();
@@ -147,7 +147,7 @@ public final class ChallengeCheckerStatus extends DataStore.DBExtension {
      * Project-GC lists the cache as a challenge (or c:geo has a status for it).
      */
     public static boolean showsRow(@NonNull final String geocode) {
-        return LOADED.get() && Settings.isPgcChallengeStatusOnMap() && ProjectGcApi.isActive() && (STATUSES.containsKey(geocode) || ChallengeList.isChallenge(geocode));
+        return LOADED.get() && Settings.isPgcChallengeCheckers() && ProjectGcApi.isActive() && (STATUSES.containsKey(geocode) || ChallengeList.isChallenge(geocode));
     }
 
     /** whether a status can still come for a challenge cache without one: c:geo may ask, and the cache is first in line now */
