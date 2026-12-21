@@ -350,3 +350,7 @@ With Project-GC Plus, the "Challenge" row has a "Run checker" link after the sta
 challenge checker on Project-GC for you. A run can take a minute or longer: meanwhile it says "Checking…", and
 you can leave the screen. The result replaces the status on the map and in the row. If Project-GC can't run it, for
 example because the cache has no checker or another of your checkers is running, c:geo says why.
+
+Tapping "Run checker" → while the run goes on, in the light and the dark theme:
+
+<img src="docs/fork/run-popup-fork.jpg" width="180" align="middle"> → <img src="docs/fork/run-popup-checking-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/run-popup-fork-dark.jpg" width="180" align="middle"> → <img src="docs/fork/run-popup-checking-fork-dark.jpg" width="180" align="middle">
