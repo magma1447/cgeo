@@ -134,7 +134,8 @@ Sizes that are counted in 1024s are labelled KiB, MiB, … instead of KB (wrong 
 
 The filter screen of maps and cache lists opens in Basic mode, which upstream limits to type, D/T and status;
 filtering by cache name needed Advanced mode and "Add filter criteria". Here Basic mode starts with the cache
-name.
+name, as a plain search field: the name contains the text, in any case. The other ways to match, such as
+"starts with", patterns or "Match case", stay in Advanced mode.
 
 On the live map, geocaching.com is asked for the name as well, and it only matches whole words: "mill" finds
 "Ledge above the old mill", "mil" does not.
