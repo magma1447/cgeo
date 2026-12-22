@@ -80,4 +80,19 @@ public class StringFilterViewHolder<F extends StringGeocacheFilter> extends Base
         return filter;
     }
 
+    /** Basic mode shows only the search text: always "contains", ignoring case. */
+    @Override
+    public void setAdvancedMode(final boolean isAdvanced) {
+        binding.filterOptions.setVisibility(isAdvanced ? VISIBLE : GONE);
+        if (!isAdvanced) {
+            selectSpinner.set(StringFilter.StringFilterType.CONTAINS);
+            binding.matchCase.setChecked(false);
+        }
+    }
+
+    @Override
+    public boolean canBeSwitchedToBasicLossless() {
+        return selectSpinner.get() == StringFilter.StringFilterType.CONTAINS && !binding.matchCase.isChecked();
+    }
+
 }
