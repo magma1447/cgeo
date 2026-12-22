@@ -26,6 +26,7 @@ Google Maps does not work in it (OSM/Mapsforge maps do). It installs next to off
 - [Features](#features)
   - [Fetch all logs](#fetch-all-logs)
   - [Sizes in KiB and MiB](#sizes-in-kib-and-mib)
+  - [Cache name in the basic filters](#cache-name-in-the-basic-filters)
   - [Material 3 theme](#material-3-theme)
   - [Material 3 corrections](#material-3-corrections)
   - [Home: cards](#home-cards)
@@ -126,6 +127,19 @@ Upstream also shows at most 100 stored logs; here all of them are shown.
 *Branch: `feat/binary-byte-units`*
 
 Sizes that are counted in 1024s are labelled KiB, MiB, … instead of KB (wrong prefix), MB, ….
+
+### Cache name in the basic filters
+
+*Branch: `feat/filter-basic-name`*
+
+The filter screen of maps and cache lists opens in Basic mode, which upstream limits to type, D/T and status;
+filtering by cache name needed Advanced mode and "Add filter criteria". Here Basic mode starts with the cache
+name.
+
+On the live map, geocaching.com is asked for the name as well, and it only matches whole words: "mill" finds
+"Ledge above the old mill", "mil" does not.
+
+<img src="docs/fork/filter-name-upstream.jpg" width="180" align="middle"> → <img src="docs/fork/filter-name-fork.jpg" width="180" align="middle"> &nbsp;&nbsp;&nbsp;&nbsp; <img src="docs/fork/filter-name-upstream-dark.jpg" width="180" align="middle"> → <img src="docs/fork/filter-name-fork-dark.jpg" width="180" align="middle">
 
 ### Material 3 theme
 
