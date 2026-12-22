@@ -59,6 +59,8 @@
 
     <!-- button size dimensions ====================================== -->
     <dimen name="buttonSize_iconButton">45dp</dimen>
+    <!-- (45 - 35) / 2, so a 24 dp action icon is drawn at 35 dp in a 45 dp button (waypoint rows) -->
+    <dimen name="waypoint_action_icon_padding">5dp</dimen>
 
     <!-- override androidx emojipicker category icon size (library default is 20dp) -->
     <dimen name="emoji_picker_header_icon_width" tools:ignore="UnusedResources" tools:override="true">24dp</dimen>

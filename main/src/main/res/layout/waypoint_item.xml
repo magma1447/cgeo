@@ -203,18 +203,45 @@
                 tools:text="User Note"/>
         </LinearLayout>
 
+        <!-- the map with the waypoint, the default navigation, the choice of navigation apps; drawn at 35 dp
+             (padding), so that their symbols are as large as the waypoint type icons on the left -->
+        <ImageView
+            android:id="@+id/wpMap"
+            android:layout_width="@dimen/buttonSize_iconButton"
+            android:layout_height="@dimen/buttonSize_iconButton"
+            android:padding="@dimen/waypoint_action_icon_padding"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_menu_mapmode"
+            android:contentDescription="@string/caches_on_map"/>
+
         <ImageView
             android:id="@+id/wpDefaultNavigation"
             android:layout_width="@dimen/buttonSize_iconButton"
             android:layout_height="@dimen/buttonSize_iconButton"
             android:layout_gravity="right"
+            android:padding="@dimen/waypoint_action_icon_padding"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
             android:longClickable="true"
-            android:scaleType="centerInside"
+            android:scaleType="fitCenter"
             android:src="@drawable/ic_menu_compass"
             android:hint="@string/init_default_navigation_tool"/>
+
+        <ImageView
+            android:id="@+id/wpNavigate"
+            android:layout_width="@dimen/buttonSize_iconButton"
+            android:layout_height="@dimen/buttonSize_iconButton"
+            android:padding="@dimen/waypoint_action_icon_padding"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_menu_navigate"
+            android:contentDescription="@string/cache_menu_navigate"/>
     </LinearLayout>
 
     <View

@@ -85,6 +85,7 @@ import cgeo.geocaching.ui.dialog.EditNoteDialog;
 import cgeo.geocaching.ui.dialog.EditNoteDialog.EditNoteDialogListener;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.ui.recyclerview.RecyclerViewProvider;
+import cgeo.geocaching.unifiedmap.DefaultMap;
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.AngleUtils;
 import cgeo.geocaching.utils.CacheInfoBoxes;
@@ -2568,6 +2569,14 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             } else {
                 userNoteView.setVisibility(View.GONE);
             }
+
+            // the map with the waypoint (as the compass screen's map button) and the choice of navigation apps,
+            // around the default navigation; both need coordinates
+            final boolean wptHasCoords = wpt.getCoords() != null;
+            holder.binding.wpMap.setVisibility(wptHasCoords ? View.VISIBLE : View.GONE);
+            holder.binding.wpMap.setOnClickListener(v -> DefaultMap.startActivityCoords(activity, wpt));
+            holder.binding.wpNavigate.setVisibility(wptHasCoords ? View.VISIBLE : View.GONE);
+            holder.binding.wpNavigate.setOnClickListener(v -> NavigationAppFactory.showNavigationMenu(activity, null, wpt, null));
 
             final View wpNavView = holder.binding.wpDefaultNavigation;
             wpNavView.setOnClickListener(v -> NavigationAppFactory.startDefaultNavigationApplication(1, activity, wpt));
