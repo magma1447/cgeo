@@ -303,7 +303,7 @@ open the release page, or dismiss it to hide that nightly until the next one.
 
 ### Map buttons on the details screen
 
-*Branch: `feat/details-map-buttons`*
+*Branches: `feat/details-map-buttons` (location card), `feat/waypoint-map-buttons` (waypoints)*
 
 The compass screen's map button, which opens the map with the cache and a line to it, is also on the details
 screen:
