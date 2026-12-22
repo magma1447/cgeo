@@ -75,7 +75,7 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
     private static final String STATE_ORIGINAL_FILTER_CONFIG = "state_original_filter_config";
 
     private static final GeocacheFilterType[] BASIC_FILTER_TYPES =
-            new GeocacheFilterType[]{GeocacheFilterType.TYPE, GeocacheFilterType.DIFFICULTY_TERRAIN, GeocacheFilterType.STATUS};
+            new GeocacheFilterType[]{GeocacheFilterType.NAME, GeocacheFilterType.TYPE, GeocacheFilterType.DIFFICULTY_TERRAIN, GeocacheFilterType.STATUS};
     private static final Set<GeocacheFilterType> BASIC_FILTER_TYPES_SET = new HashSet<>(Arrays.asList(BASIC_FILTER_TYPES));
 
     private static final GeocacheFilterType[] INTERNAL_FILTER_TYPES =
