@@ -1553,6 +1553,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                     ? R.drawable.ic_menu_compass : R.drawable.ic_menu_navigate);
             binding.hero.heroNavigationIcon.setOnClickListener(v -> activity.startDefaultNavigation());
             binding.hero.heroNavigationChoose.setOnClickListener(v -> activity.showNavigationMenu());
+            binding.hero.heroMap.setOnClickListener(v -> DefaultMap.startActivityGeoCode(activity, cache.getGeocode()));
 
             details.addRating(cache);
 
